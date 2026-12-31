@@ -65,6 +65,10 @@ main>section{display:none}main>section.on{display:block}
 .row b{display:block;font-size:17px;line-height:1.25}.row small{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}
 .row svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
 .now{display:inline-block;background:var(--neon);color:var(--black);font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px}
+.find{display:grid;background:var(--card);border-radius:6px;overflow:hidden}
+.map{position:relative;height:300px;background:var(--line);display:grid;place-items:center;text-align:center}.map p{padding:20px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.places>div{padding:18px 16px 20px;display:grid;gap:4px;justify-items:start}.places>div+div{border-top:1px solid var(--line)}.places .btn{margin-top:10px}
 
 /* week */
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;margin-inline:-18px;scroll-snap-type:x proximity;scrollbar-width:none}
@@ -122,6 +126,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  .next .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:32px}
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
+ .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}
  .neon .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  dialog{margin:auto;border-radius:10px}
  .row{grid-template-columns:150px minmax(0,1fr) 18px;padding-inline:20px}
@@ -145,6 +150,11 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  <div class="next" id="next"></div>
  <div class="wrap block"><h2>What brings you here?</h2><div class="asks" id="asks"></div><ul class="rows" id="askrows"></ul></div>
  <div class="wrap block" style="padding-top:0"><h2>Coming up</h2><div class="cards" id="homecards"></div></div>
+ <div class="wrap block" style="padding-top:0"><h2>Find Shalom in Brooklyn</h2><div class="find">
+  <div class="map"><p class="soft">If the map doesn't show here, tap Get directions.</p><iframe src="https://www.google.com/maps?q=San+Damiano+Mission,+85+North+15th+Street,+Brooklyn,+NY+11222&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing San Damiano Mission at 85 North 15th Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="places"><div><h3>San Damiano Mission</h3><p>85 North 15th Street, Brooklyn, NY 11222</p><p class="soft">Mass, prayer groups and the SH 82 Space. Look for the brick church with the blue sign.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a></div>
+  <div><h3>SH 82 Sports</h3><p>24 N Henry Street, Brooklyn, NY 11222</p><p class="soft">Volleyball, soccer and basketball.</p><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=24%20N%20Henry%20Street%2C%20Brooklyn%2C%20NY%2011222">Directions to sports</a></div></div>
+ </div></div>
 </section>
 
 <section id="p-week"><div class="wrap">
