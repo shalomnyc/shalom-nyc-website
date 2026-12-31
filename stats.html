@@ -98,7 +98,7 @@ function show(d){
  $('chart').replaceChildren(...d.perDay.map(x=>{const b=document.createElement('div');b.style.height=(x.views/max*100)+'%';b.title=day(x.date)+': '+fmt(x.views)+' views';return b}));
  $('first').textContent=d.perDay.length?day(d.perDay[0].date):'';
  $('last').textContent=d.perDay.length?day(d.perDay[d.perDay.length-1].date):'';
- $('range').textContent='The last '+d.days+' days, from Cloudflare Web Analytics for shalomccnyc.com';
+ $('range').textContent='The last '+d.days+' days, from Cloudflare Web Analytics for shalomccnyc.com. Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.';
  rows('referrers',d.referrers,n=>n||'Direct or app');
  rows('countries',d.countries);
  rows('devices',d.devices,n=>nice[n]||n);
