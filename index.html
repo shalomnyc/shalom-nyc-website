@@ -38,7 +38,7 @@ main>section{display:none}main>section.on{display:block}
 .btn.dark{background:var(--black);color:#fff;box-shadow:inset 0 0 0 1px #6b5a54}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.top{padding-block:28px 18px}.top p{margin-top:8px;max-width:60ch}
+.top{padding-block:28px 18px}.lyrics .btns{margin-top:14px}.lyrics iframe{display:block;width:100%;height:calc(100dvh - 60px - 76px);min-height:480px;border:0;border-radius:6px;background:#161f30;margin-bottom:24px}@media(min-width:760px){.lyrics iframe{height:calc(100dvh - 68px - 40px)}}.top p{margin-top:8px;max-width:60ch}
 
 /* home */
 .hero{position:relative;background:#3a2118;overflow:hidden}
@@ -117,7 +117,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 @media(min-width:760px){
  body{padding-bottom:0}
  header{position:sticky;top:0;z-index:6}header .wrap{height:68px}
- nav{position:absolute;inset:0 0 auto auto;height:68px;right:max(18px,calc(50vw - 522px));width:470px;background:none;padding:0}
+ nav{position:absolute;inset:0 0 auto auto;height:68px;right:max(18px,calc(50vw - 522px));width:564px;background:none;padding:0}
  nav a{height:68px;font-size:15px}nav svg{display:none}
  .next .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:32px}
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
@@ -137,6 +137,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 <a href="#events"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.8 6.4.6-4.8 4.2 1.4 6.2L12 16.6l-5.6 3.2 1.4-6.2L3 9.4l6.4-.6z"/></svg>Events</a>
 <a href="#new"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 4-6.5 8-6.5s7.4 2.100 8 6.500"/></svg>I'm new</a>
 <a href="#visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500A7 7 0 005 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Visit</a>
+<a href="#lyrics"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Lyrics</a>
 </nav></header>
 
 <main>
@@ -188,6 +189,11 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
   <a href="https://giving.myparishsoft.io/App/Form/a553ac83-08a8-4687-888b-f192de822141"><h3>Support Shalom</h3><span>Donate to the community</span></a>
  </div></div>
 </section>
+
+<section id="p-lyrics" class="lyrics"><div class="wrap">
+ <div class="top"><h1>Lyrics</h1><p class="soft">The words to the songs we sing at Shalom. Search for a song or pick a group, then tap a title.</p><div class="btns"><a class="btn" href="https://shalyrics.netlify.app/" target="_blank" rel="noopener">Open full screen</a><a class="btn line" href="https://shalyrics.netlify.app/songbook" target="_blank" rel="noopener">Whole songbook</a></div></div>
+ <iframe id="lyricsframe" title="Shalom Lyrics Portal" data-src="https://shalyrics.netlify.app/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+</div></section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
@@ -324,11 +330,12 @@ document.addEventListener('click',e=>{
  else if(s.copy)copy(b,$(s.copy).value,$(s.copy));
  else if(b.id==='copyaddr')copy(b,'San Damiano Mission, 85 North 15th Street, Brooklyn, NY 11222');
 });
-const pages=['home','week','events','new','visit'];
+const pages=['home','week','events','new','visit','lyrics'];
 function route(first){
  const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  for(const x of pages)$('p-'+x).classList.toggle('on',x===p);
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(p==='lyrics'&&!$('lyricsframe').src)$('lyricsframe').src=$('lyricsframe').dataset.src;
  if($('dlg').open)$('dlg').close();if(first!==true)scrollTo(0,0);
 }
 const draw=()=>{drawNext();drawAsk();drawCards();drawWeek()};
