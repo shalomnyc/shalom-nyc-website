@@ -13,6 +13,11 @@ To look at a change before publishing, open `index.html` in a browser.
 
 ## Publish
 
-Once this repository is connected to the `shalomnewyork` project on Vercel, every change to the `main` branch goes live. For anything bigger than a typo, make the change on a branch and open a pull request, so someone else can look first.
+This repository is connected to the `shalomnewyork` project on Vercel.
+
+- A change on the `main` branch goes live on shalomccnyc.com by itself.
+- A change on any other branch gets its own preview link and leaves the live site alone.
+
+For anything bigger than a typo, use a branch and open a pull request, so someone can check the preview before it goes to `main`.
 
 If something breaks, use **Instant Rollback** on the project's page in Vercel.
