@@ -69,6 +69,8 @@ main>section{display:none}main>section.on{display:block}
 .map{position:relative;height:380px;background:var(--line);display:grid;place-items:center;text-align:center}.map p{padding:20px}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .places>div{padding:18px 16px 20px;display:grid;gap:4px;justify-items:start}.places>div+div{border-top:1px solid var(--line)}.places .btn{margin-top:10px}
+.cowork{background:var(--card);border-radius:6px;border-top:6px solid var(--neon);padding:22px 16px 24px;display:grid;gap:14px}.cowork h2+p{margin-top:6px;max-width:52ch}
+.hours{font-size:19px;line-height:1.35}.hours b{display:block;font:400 30px/1.15 Anton,Impact,"Arial Narrow",sans-serif}
 
 /* week */
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;margin-inline:-18px;scroll-snap-type:x proximity;scrollbar-width:none}
@@ -126,7 +128,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  .next .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:32px}
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
- .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}
+ .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}.cowork{padding:28px 28px 30px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px 32px;align-items:center}
  .neon .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  dialog{margin:auto;border-radius:10px}
  .row{grid-template-columns:150px minmax(0,1fr) 18px;padding-inline:20px}
@@ -155,6 +157,9 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
   <div class="places"><div><h3>San Damiano Mission</h3><p>85 North 15th Street, Brooklyn, NY 11222</p><p class="soft">Mass, prayer groups and the SH 82 Space. Look for the brick church with the blue sign.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a></div>
   <div><h3>SH 82 Sports</h3><p>24 N Henry Street, Brooklyn, NY 11222</p><p class="soft">Volleyball, soccer and basketball.</p><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=24%20N%20Henry%20Street%2C%20Brooklyn%2C%20NY%2011222">Directions to sports</a></div></div>
  </div></div>
+ <div class="wrap block" style="padding-top:0"><div class="cowork"><div><h2>Work with us at SH 82</h2><p>Bring your work or your studies to the SH 82 coworking space, in the same building as San Damiano Mission. Get things done and get to know the community while you're here.</p></div>
+  <p class="hours"><b>2:30 to 6 PM</b>Tuesday to Friday<br><span class="soft" style="font-size:16px">85 North 15th Street, Brooklyn</span></p>
+  <div class="btns"><button class="btn" data-open="cowork">See details</button><a class="btn dark" href="https://www.instagram.com/sh82_newyork/">@sh82_newyork on Instagram</a></div></div></div>
 </section>
 
 <section id="p-week"><div class="wrap">
@@ -222,6 +227,8 @@ const A={
  basketball:{n:'Basketball',k:'Sports',img:'sports',place:GYM,d:[[0,'17:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
  bible:{n:'Bible Club',k:'Prayer',place:SDM,when:'One Sunday a month, 10:30 to 11:45 AM',cta:['Ask for the next date',WA],w:"Reading a part of the Bible together and talking about what it says. It finishes just before the 12:15 PM Mass, so you can stay for that too."},
  ocia:{n:'Becoming Catholic (OCIA)',k:'Prayer',img:'ocia',place:'Online',when:'Tuesday evenings. The next preparation starts in August 2027.',cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1,w:"OCIA is the path for adults who want to become Catholic. The letters stand for Order of Christian Initiation of Adults."},
+ // off: dates it isn't listed on the week page
+ cowork:{n:'SH 82 coworking space',k:'Coworking',place:'SH 82 Space, '+SDM,d:[2,3,4,5].map(x=>[x,'14:30','18:00']),s:{},off:['2027-01-01'],cta:['See it on Instagram','https://www.instagram.com/sh82_newyork/'],w:"A place to work or study in the same building as San Damiano Mission, and to get to know the community while you're here."},
  hikes:{n:'Hikes',k:'Sports',place:'Outside the city',when:'At least three times a year',cta:['Join the sports chat',WAS],w:"Group hikes with the SH 82 Sports team. Dates are shared in the sports chat."},
  running:{n:'Running club',k:'Sports',place:'Brooklyn',when:'Starts in February 2027',cta:['Join the sports chat',WAS],w:"A new club from the SH 82 Sports team. Details are shared in the sports chat."}
 };
@@ -250,7 +257,7 @@ const last=e=>e.to||e.from;
 
 function onDay(d){
  const out=[],wd=dt(d).getUTCDay(),ev=Object.entries(E),shut=ev.some(([,e])=>e.closed&&e.from===d);
- if(!shut)for(const[id,a]of Object.entries(A))for(const x of a.d||[])if(x[0]===wd)out.push({id,d,s:x[1],e:x[2]||'',n:a.n,k:a.k,sub:a.s[wd]||(a.k==='Sports'?GYM:SDM)});
+ if(!shut)for(const[id,a]of Object.entries(A))for(const x of a.d||[])if(x[0]===wd&&!(a.off||[]).includes(d))out.push({id,d,s:x[1],e:x[2]||'',n:a.n,k:a.k,sub:a.s[wd]||(a.k==='Sports'?GYM:SDM)});
  for(const[id,e]of ev){for(const x of e.steps||[])if(x[0]===d&&!x[5])out.push({id:'e:'+id,d,s:x[1],e:x[2],n:id==='volley'?e.n:x[3],k:x[4],sub:e.nomap?e.line:e.place});
   if(id==='acamps'&&d>=e.from&&d<=e.to)out.push({id:'e:acamps',d,s:'',e:'',n:e.n,k:'Social',sub:'Retreat in Pennsylvania'})}
  return out.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
@@ -264,7 +271,7 @@ const short=(d,n)=>d===n?'Today':d===add(n,1)?'Tomorrow':F(d,{weekday:'short',mo
 
 let ask=0,day=nyNow().d,kind='All';
 function drawNext(){
- const n=nyNow();let o;for(let i=0;i<14&&!o;i++)o=onDay(add(n.d,i)).filter(x=>x.s&&!over(x,n)&&!(x.id==='adoration'&&live(x,n)))[0];
+ const n=nyNow();let o;for(let i=0;i<14&&!o;i++)o=onDay(add(n.d,i)).filter(x=>x.s&&x.id!=='cowork'&&!over(x,n)&&!(x.id==='adoration'&&live(x,n)))[0];
  if(!o)return;const now=live(o,n);
  $('next').innerHTML=`<div class="wrap"><div><p>${now?'On now':'Next up'}</p><h1>${o.n}</h1><p>${rel(o.d,n.d)}, ${span(o.s,o.e)}<br>${A[o.id]?A[o.id].place:o.sub}</p></div><div class="btns"><button class="btn" data-open="${o.id}" data-d="${o.d}" data-s="${o.s}">See details</button><a class="btn line" href="#week">See the week</a></div></div>`;
 }
@@ -286,7 +293,7 @@ function drawCards(){
 function drawWeek(){
  const n=nyNow();if(day<n.d)day=n.d;
  $('days').innerHTML=Array.from({length:14},(_,i)=>{const d=add(n.d,i);return`<button class="day" data-day="${d}" aria-pressed="${d===day}" aria-label="${long(d)}">${F(d,{weekday:'short'})}<b>${F(d,{day:'numeric'})}</b><i class="${onDay(d).length?'':'no'}"></i></button>`}).join('');
- $('kinds').innerHTML=['All','Mass','Prayer','Confession','Sports'].map(k=>`<button class="chip" data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
+ $('kinds').innerHTML=['All','Mass','Prayer','Confession','Sports','Coworking'].map(k=>`<button class="chip" data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
  $('dayname').textContent=rel(day,n.d)+(day<=add(n.d,1)?', '+F(day,{month:'long',day:'numeric'}):'');
  const shut=Object.values(E).find(e=>e.closed&&e.from===day);
  $('daynote').innerHTML=shut?`<p class="note">This is a special day, so the usual ${F(day,{weekday:'long'})} times aren't shown.</p>`:'';
