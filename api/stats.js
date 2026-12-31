@@ -33,9 +33,11 @@ async function findSiteTag(account, token) {
   return site && site.site_tag;
 }
 
-function query(withVisits) {
+function query(withVisits, bySite) {
   const v = withVisits ? ' sum { visits }' : '';
-  const f = 'filter: { siteTag: $site, datetime_geq: $since, datetime_lt: $until }';
+  const f = bySite
+    ? 'filter: { siteTag: $site, datetime_geq: $since, datetime_lt: $until }'
+    : 'filter: { requestHost: $site, datetime_geq: $since, datetime_lt: $until }';
   const top = (name, dim, n) =>
     `${name}: rumPageloadEventsAdaptiveGroups(limit: ${n}, ${f}, orderBy: [count_DESC]) { count dimensions { ${dim} } }`;
   return `query ($account: String!, $site: String!, $since: Time!, $until: Time!) {
@@ -70,18 +72,22 @@ module.exports = async (req, res) => {
   const since = new Date(until.getTime() - days * 86400000);
 
   try {
-    const site = process.env.CF_SITE_TAG || (await findSiteTag(account, token));
-    if (!site) {
-      return res.status(503).json({ error: 'site', message: 'Cloudflare did not return the site. Add CF_SITE_TAG in Vercel.' });
-    }
+    const tag = process.env.CF_SITE_TAG || (await findSiteTag(account, token));
+    // Without a site tag, ask for the site's own hostname instead.
+    const bySite = Boolean(tag);
+    const site = tag || 'shalomccnyc.com';
     const variables = { account, site, since: since.toISOString(), until: until.toISOString() };
-    let j = await cf('/graphql', token, { query: query(true), variables });
+    let j = await cf('/graphql', token, { query: query(true, bySite), variables });
     if (j.errors && JSON.stringify(j.errors).includes('visits')) {
-      j = await cf('/graphql', token, { query: query(false), variables });
+      j = await cf('/graphql', token, { query: query(false, bySite), variables });
     }
     if (j.errors || !j.data) {
       console.error(JSON.stringify(j.errors));
-      return res.status(502).json({ error: 'cloudflare', message: 'Cloudflare did not send the numbers. Check the token in Vercel.' });
+      const first = (j.errors && j.errors[0] && j.errors[0].message) || 'no data';
+      const message = bySite
+        ? 'Cloudflare did not send the numbers. Check the token in Vercel.'
+        : 'Cloudflare did not return the site. Add CF_SITE_TAG in Vercel.';
+      return res.status(502).json({ error: 'cloudflare', message: `${message} (Cloudflare said: ${first.slice(0, 160)})` });
     }
     const a = j.data.viewer.accounts[0] || {};
     const list = (rows, key) => (rows || []).map(r => ({ name: r.dimensions[key] || 'Unknown', views: r.count }));
