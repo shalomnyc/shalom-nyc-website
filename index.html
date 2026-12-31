@@ -42,7 +42,7 @@ main>section{display:none}main>section.on{display:block}
 
 /* home */
 .hero{position:relative;background:#3a2118;overflow:hidden}
-.hero img{display:block;width:100%;height:clamp(330px,60vw,540px);object-fit:cover;object-position:0 70%}@media(max-width:759px){.hero img{object-position:50% 0}}
+.hero img{display:block;width:100%;height:clamp(330px,60vw,540px);object-fit:cover;object-position:0 70%}@media(max-width:599px){.hero img{height:380px;object-position:50% 0}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#1d171700 35%,#1d1717a6)}
 .tags{position:absolute;z-index:1;left:0;right:0;bottom:22px;display:grid;justify-items:center;font:400 clamp(27px,7.2vw,54px)/1 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--black)}
 .tags span{padding:.18em .32em .22em}
@@ -141,7 +141,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 
 <main>
 <section id="p-home">
- <div class="hero"><picture><source media="(max-width:759px)" srcset="img/cheer-phone.jpg"><img src="img/cheer.jpg" alt="A crowd cheering together at an outdoor watch party in the Shalom courtyard"></picture><div class="tags"><span>Let your faith</span><span>Grow</span><span>We can't wait to see you!</span></div></div>
+ <div class="hero"><picture><source media="(max-width:599px)" srcset="img/cheer-phone.jpg"><img src="img/cheer.jpg" alt="A crowd cheering together at an outdoor watch party in the Shalom courtyard"></picture><div class="tags"><span>Let your faith</span><span>Grow</span><span>We can't wait to see you!</span></div></div>
  <div class="next" id="next"></div>
  <div class="wrap block"><h2>What brings you here?</h2><div class="asks" id="asks"></div><ul class="rows" id="askrows"></ul></div>
  <div class="wrap block" style="padding-top:0"><h2>Coming up</h2><div class="cards" id="homecards"></div></div>
