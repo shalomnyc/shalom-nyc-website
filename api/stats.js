@@ -54,7 +54,12 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const { CF_API_TOKEN: token, CF_ACCOUNT_ID: account, STATS_PASSCODE: passcode } = process.env;
   if (!token || !account || !passcode) {
-    return res.status(503).json({ error: 'setup', message: 'The analytics page is not set up yet.' });
+    const missing = ['CF_API_TOKEN', 'CF_ACCOUNT_ID', 'STATS_PASSCODE'].filter(k => !process.env[k]);
+    const where = process.env.VERCEL_ENV ? ` in the ${process.env.VERCEL_ENV} environment` : '';
+    return res.status(503).json({
+      error: 'setup',
+      message: `The analytics page is not set up yet. Vercel has no ${missing.join(', ')}${where}.`,
+    });
   }
   if (!sameText(req.headers['x-passcode'] || '', passcode)) {
     return res.status(401).json({ error: 'passcode', message: 'That passcode is not right.' });
