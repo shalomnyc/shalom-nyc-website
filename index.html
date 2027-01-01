@@ -180,7 +180,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 
 <section id="p-video"><div class="wrap">
  <div class="top"><h1>Christ is alive in Brooklyn</h1><p class="soft">See what life at Shalom looks like: prayer, service, and people telling their own stories. We made this video for our mission's 6th anniversary.</p></div>
- <div class="frame"><iframe id="film" data-src="https://www.youtube-nocookie.com/embed/WRCqHPIiWfA?rel=0" title="Video: Christ is Alive in Brooklyn, from Shalom Catholic Community NYC" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+ <div class="frame" id="film"></div>
  <div class="btns" style="padding-block:20px 36px"><a class="btn" href="https://www.youtube.com/watch?v=WRCqHPIiWfA">Watch on YouTube</a><a class="btn dark" href="#new">Plan a first visit</a></div>
 </div></section>
 
@@ -354,7 +354,7 @@ function route(first){
  const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  for(const x of pages)$('p-'+x).classList.toggle('on',x===p);
  // The player loads only on its page, so the sound stops when people leave it
- const f=$('film');if(p!=='video')f.removeAttribute('src');else if(!f.hasAttribute('src'))f.src=f.dataset.src;
+ if(p!=='video')$('film').replaceChildren();else if(!$('film').firstChild)$('film').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/WRCqHPIiWfA?rel=0" title="Video: Christ is Alive in Brooklyn, from Shalom Catholic Community NYC" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  if($('dlg').open)$('dlg').close();if(first!==true)scrollTo(0,0);
 }
