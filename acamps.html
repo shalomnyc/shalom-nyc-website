@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acamps Winter 2027 | Shalom New York</title>
+<meta name="description" content="A winter retreat for college students and young professionals, February 4 to 7, 2027, in the Poconos. Prayer in the morning, snow in the afternoon, music at night.">
+<meta property="og:title" content="Acamps Winter 2027, February 4 to 7">
+<meta property="og:description" content="A winter retreat for college students and young professionals in the Poconos, with the Shalom Catholic Community.">
+<meta property="og:image" content="https://shalomccnyc.com/img/acamps.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d1717">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1f0ec,#1b1413);--card:light-dark(#fff,#2a201e);--ink:light-dark(#1d1717,#f7f1ea);--soft:light-dark(#5b504c,#c9bbb3);
+--line:light-dark(#d9d4cb,#46362f);--red:#ac3232;--redtext:light-dark(#a02a2a,#ff9a8c);--neon:#edfc00;--black:#1d1717;--teal:#137f8c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid light-dark(#1d1717,#edfc00);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:18px}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.08;letter-spacing:.005em}
+h1{font-size:clamp(38px,9vw,60px)}h2{font-size:28px;margin-bottom:14px}h3{font-size:18px;line-height:1.25;font-weight:700}
+.soft{color:var(--soft)}
+header{background:var(--black);color:#fff;position:sticky;top:0;z-index:6}
+header .wrap{display:flex;align-items:center;gap:10px;height:60px}
+header a.home{display:flex;align-items:center;gap:10px;text-decoration:none}header img{width:36px;height:36px}header b{font-weight:700;font-size:17px}
+header .back{margin-left:auto;font-weight:600;font-size:15px;color:#d9cfc8;text-decoration:none;padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 20px;font-weight:700;text-decoration:none;background:var(--neon);color:var(--black);border-radius:4px}
+.btn.dark{background:var(--black);color:#fff;box-shadow:inset 0 0 0 1px #6b5a54}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.flyer{background:#1aa3b3}.flyer img{width:100%;max-width:1200px;margin:auto;aspect-ratio:1200/598;object-fit:cover}
+.intro{background:var(--teal);color:#fff}.intro .wrap{padding-block:26px 30px;display:grid;gap:16px}
+.intro .when{font-size:19px;line-height:1.4}.intro .when b{display:block}
+.intro .btn.dark{background:#0d4f57;box-shadow:none}
+.block{padding-block:30px}
+.lead{font-size:18px;max-width:62ch}
+.steps{display:grid;gap:1px;background:var(--line);border-radius:6px;overflow:hidden}
+.steps li{background:var(--card);padding:18px 16px}.steps b{display:block;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--redtext);margin-bottom:6px}.steps p{color:var(--soft);margin-top:4px}
+.panel{background:var(--card);border-radius:6px;padding:18px 16px;display:grid;gap:12px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.price b{font:400 44px/1 Anton,Impact,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:700}thead th{border-top:0;color:var(--soft);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-weight:700}
+.list{display:grid;gap:6px;padding-left:1.1em;list-style:disc}
+.cols{display:grid;gap:16px}
+.tbc{display:inline-block;background:light-dark(#fff6c9,#3a3415);color:light-dark(#5a4a00,#f3e7a3);font-size:13px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px}
+.faq details{background:var(--card);border-bottom:1px solid var(--line)}
+.faq details:first-child{border-radius:6px 6px 0 0}.faq details:last-child{border-radius:0 0 6px 6px;border:0}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:12px 16px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:9px;height:9px;border:solid var(--redtext);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}
+details[open] summary:after{transform:rotate(225deg)}
+.faq .a{padding:0 16px 18px;max-width:68ch;display:grid;gap:10px}
+.neon{background:var(--neon);color:var(--black)}.neon .wrap{padding-block:28px 30px;display:grid;gap:16px}.neon p{font-size:18px}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:12px;resize:vertical;min-height:110px}
+label{font-weight:700}
+footer{padding-block:26px 40px}
+@media(min-width:760px){
+ header .wrap{height:68px}
+ .intro .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:34px}
+ .block{padding-block:40px}.steps{grid-template-columns:repeat(3,1fr)}
+ .cols{grid-template-columns:1fr 1fr;gap:20px}.panel{padding:22px 24px}
+ .neon .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="home" href="/"><img src="img/logo.png" alt="" width="36" height="36"><b>Shalom New York</b></a><a class="back" href="/#events">All events</a></div></header>
+
+<main>
+<div class="flyer"><img src="img/acamps.jpg" alt="Acamps Winter Retreat flyer: for college students and young professionals, February 4 to 7, 2027, at the Pocono Environmental Education Center, 538 Emery Road, Dingmans Ferry, PA 18328" width="1200" height="598"></div>
+
+<div class="intro"><div class="wrap">
+ <div><h1>Acamps Winter 2027</h1>
+ <p class="when" style="margin-top:10px"><b>Thursday, February 4 to Sunday, February 7</b>Pocono Environmental Education Center, Dingmans Ferry, Pennsylvania</p></div>
+ <div class="btns"><a class="btn" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up for $290</a><a class="btn dark" id="cal" href="#">Add to Google Calendar</a></div>
+</div></div>
+
+<div class="wrap block">
+ <p class="lead">Four days out of the city with the Shalom Catholic Community, for college students and young professionals. Come to meet God, make real friends and get a fresh start, with snow, games and music all weekend.</p>
+</div>
+
+<div class="wrap block" style="padding-top:0"><h2>What a day looks like</h2>
+ <ul class="steps">
+  <li><b>Mornings</b><h3>Faith</h3><p>Praise and worship, Mass and Holy Hours. First-timers go through the Life in the Spirit Seminar, and people who have done it join workshops instead. Priests are there all weekend for Confession.</p></li>
+  <li><b>Afternoons</b><h3>Snow and games</h3><p>Go skiing, snowboarding or snow tubing at Shawnee Mountain, or stay at the retreat center for games, competitions and arts and crafts.</p></li>
+  <li><b>Evenings</b><h3>Music and friends</h3><p>Parties, singing and dancing, and plenty of time to get to know people.</p></li>
+ </ul>
+</div>
+
+<div class="wrap block" style="padding-top:0"><h2>What it costs</h2>
+ <div class="cols">
+  <div class="panel">
+   <div class="price"><b>$290</b><span>for the weekend</span></div>
+   <p class="soft">That's the standard fee on the sign-up form, which also asks you to accept a 2.6% administrative fee. The bus and the snow activities are extra, and you can add them on the same form.</p>
+   <p class="soft">Your spot can't be refunded, but you can pass it on to someone else if you tell the organizers first.</p>
+   <p class="soft">Want to help someone else come? The form lets you sponsor a full spot for $290 or half a spot for $145.</p>
+  </div>
+  <div class="panel">
+   <h3>Snow day at Shawnee Mountain</h3>
+   <table>
+    <thead><tr><th></th><th class="n">Friday</th><th class="n">Saturday</th></tr></thead>
+    <tbody>
+     <tr><th>Snow tubing, 3 hours</th><td class="n">$43</td><td class="n">$50</td></tr>
+     <tr><th>Skiing or snowboarding, your own gear</th><td class="n">$45</td><td class="n">$52</td></tr>
+     <tr><th>With rented skis or board</th><td class="n">$70</td><td class="n">$78</td></tr>
+     <tr><th>With rented gear and a helmet</th><td class="n">$87</td><td class="n">$93</td></tr>
+     <tr><th>First time on the snow lesson</th><td class="n">$55</td><td class="n">$75</td></tr>
+     <tr><th>Basic beginner lesson</th><td class="n">$62</td><td class="n">$85</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+
+<div class="wrap block" style="padding-top:0"><h2>Getting there</h2>
+ <div class="cols">
+  <div class="panel">
+   <h3>Bus from Brooklyn, $60 round trip</h3>
+   <p>It leaves at 3 PM on Thursday, February 4, from San Damiano Mission, 85 North 15th Street, and brings you back at the end. There are 50 seats. Book one on the sign-up form. The bus seat can't be refunded.</p>
+  </div>
+  <div class="panel">
+   <h3>Driving or carpooling</h3>
+   <p>Once the bus is full, you'll need your own ride both ways. Carpools are arranged between riders and drivers, so agree on a share of gas with your driver.</p>
+   <p><span class="tbc">To be confirmed</span>Check-in time on Thursday and when things wrap up on Sunday.</p>
+   <div><a class="btn dark" href="https://www.google.com/maps/search/?api=1&amp;query=Pocono+Environmental+Education+Center+538+Emery+Road+Dingmans+Ferry+PA+18328">Directions</a></div>
+  </div>
+ </div>
+</div>
+
+<div class="wrap block" style="padding-top:0"><h2>What to bring</h2>
+ <div class="panel">
+  <p class="soft">This is last year's list. Everyone who signs up gets this year's by email before the retreat.</p>
+  <div class="cols">
+   <ul class="list"><li>A warm winter coat and a waterproof jacket</li><li>Hoodies, thermal layers and warm pants</li><li>Thick socks, and extras</li><li>Gloves, a winter hat and a scarf</li><li>Waterproof boots or sneakers</li></ul>
+   <ul class="list"><li>Comfortable clothes for inside and warm pajamas</li><li>Flip-flops for the showers</li><li>Toiletries and any medicine you take</li><li>A water bottle and a small backpack</li><li>Clothes for four days, since there's no laundry</li></ul>
+  </div>
+  <p><span class="tbc">To be confirmed</span>Whether to bring sheets, a pillow, a blanket and towels.</p>
+ </div>
+</div>
+
+<div class="wrap block" style="padding-top:0"><h2>Questions people ask</h2>
+ <div class="faq">
+  <details open><summary>Who can come?</summary><div class="a"><p>It's for young adults, especially college students and young professionals. Anyone under 18 has to come with a parent or legal guardian. Older members of the community come too, to serve.</p></div></details>
+  <details><summary>I've never been on a retreat. Is that OK?</summary><div class="a"><p>Yes. The Life in the Spirit Seminar is made for first-timers. It's five talks: the love of God, salvation in Christ, the lordship of Christ, belonging to God and the gift of the Holy Spirit.</p></div></details>
+  <details><summary>Do I have to ski?</summary><div class="a"><p>No. The snow activities are optional and cost extra. If you stay at the retreat center, there are games, competitions and arts and crafts.</p></div></details>
+  <details><summary>What if I can't go after I sign up?</summary><div class="a"><p>The fee isn't refunded, but you can give your spot to someone else. Let the organizers know first at shalomnewyork@comshalom.org.</p></div></details>
+  <details><summary>When is the last day to sign up?</summary><div class="a"><p><span class="tbc">To be confirmed</span>Sign up soon, since bus seats are limited.</p></div></details>
+ </div>
+</div>
+
+<div class="neon"><div class="wrap">
+ <div><h2 style="margin-bottom:6px">Come with a friend</h2><p>Questions? Write to <a href="mailto:shalomnewyork@comshalom.org">shalomnewyork@comshalom.org</a> or message <a href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a> on Instagram.</p></div>
+ <div class="btns"><a class="btn dark" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up for Acamps</a></div>
+</div></div>
+
+<div class="wrap block">
+ <div class="panel"><label for="inv">Invite a friend</label>
+  <textarea id="inv">Want to come to Acamps Winter with me? It's a retreat with the Shalom Catholic Community, February 4 to 7 in the Poconos: prayer in the morning, snow in the afternoon, music at night. https://shalomccnyc.com/acamps</textarea>
+  <div class="btns"><button class="btn" id="share" hidden>Share</button><button class="btn line" id="copy">Copy invitation</button></div>
+ </div>
+</div>
+</main>
+
+<footer class="wrap"><a class="btn line" href="/">Back to Shalom New York</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),inv=$('inv');
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/New_York&text='+encodeURIComponent('Acamps Winter 2027 (Shalom)')+'&location='+encodeURIComponent('Pocono Environmental Education Center, 538 Emery Road, Dingmans Ferry, PA 18328')+'&dates=20270204/20270208';
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(inv.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy invitation',1800)}catch(_){inv.focus();inv.select()}};
+if(navigator.share){$('share').hidden=false;$('share').onclick=()=>navigator.share({text:inv.value}).catch(()=>{})}
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "090f5452dd86470489345459dd2809c1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
