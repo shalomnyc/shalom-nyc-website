@@ -5,7 +5,7 @@
 <title>Shalom New York</title>
 <meta name="description" content="Mass, prayer, sports and events with the Shalom Catholic Community in Brooklyn.">
 <meta property="og:title" content="Shalom New York"><meta property="og:description" content="Mass, prayer, sports and events with the Shalom Catholic Community in Brooklyn.">
-<meta name="theme-color" content="#1d1717">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#faf7ee"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#1b1413">
 <meta name="apple-mobile-web-app-title" content="Shalom NY">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f1f0ec,#1b1413);--card:light-dark(#fff,#2a201e);--ink:light-dark(#1d1717,#f7f1ea);--soft:light-dark(#5b504c,#c9bbb3);
+--bg:light-dark(#faf7ee,#1b1413);--card:light-dark(#fff,#2a201e);--ink:light-dark(#1d1717,#f7f1ea);--soft:light-dark(#5b504c,#c9bbb3);
 --line:light-dark(#d9d4cb,#46362f);--red:light-dark(#ac3232,#ac3232);--redtext:light-dark(#a02a2a,#ff9a8c);--neon:#edfc00;--black:#1d1717}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,48 +26,58 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.08;letter-spacing:.005em}
 h1{font-size:clamp(34px,8vw,50px)}h2{font-size:28px}h3{font-size:18px;line-height:1.25;font-weight:700}
 .soft{color:var(--soft)}
-header{background:var(--black);color:#fff}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:10px;height:60px}
 header img{width:36px;height:36px}header b{font-weight:700;font-size:17px}
-nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--black);color:#fff;display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
-nav a{flex:1;display:grid;justify-items:center;align-content:center;gap:3px;height:64px;text-decoration:none;font-size:13px;font-weight:600;color:#d9cfc8}
+nav{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;display:grid;justify-items:center;align-content:center;gap:3px;height:64px;text-decoration:none;font-size:13px;font-weight:600}
 nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav a[aria-current]{color:var(--black);background:var(--neon)}
+nav a[aria-current]{color:var(--redtext);box-shadow:inset 0 3px var(--redtext)}
 main>section{display:none}main>section.on{display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 20px;font-weight:700;text-decoration:none;background:var(--neon);color:var(--black);border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 20px;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border-radius:4px}
 .btn.dark{background:var(--black);color:#fff;box-shadow:inset 0 0 0 1px #6b5a54}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* On red and teal, the main button is white */
+:is(.redband,.acamps) .btn:not(.dark,.line){background:#fff;color:var(--black)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .top{padding-block:28px 18px}.top p{margin-top:8px;max-width:60ch}
 
 /* home */
 .hero{position:relative;background:#3a2118;overflow:hidden}
 /* On phones the whole photo shows, with the words on a band under it */
-.hero img{display:block;width:100%;aspect-ratio:1.46;object-fit:cover;object-position:var(--x,50%) var(--y,50%)}@media(max-width:599px){.hero{background:var(--black);padding-bottom:calc(70px + 39vw)}.hero .tags{bottom:46px;font-size:clamp(23px,6.4vw,40px)}.hero:after{display:none}}
+.hero img{display:block;width:100%;aspect-ratio:1.46;object-fit:cover;object-position:var(--x,50%) var(--y,50%)}@media(max-width:599px){.hero{background:var(--bg);padding-bottom:calc(140px + 39vw)}.hero .tags{bottom:50px;font-size:clamp(23px,6.4vw,40px)}.hero:after{display:none}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#1d171700 35%,#1d1717a6)}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.sl{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.hero:after,.tags{pointer-events:none}@media(min-width:600px){.hero{background:var(--black)}.hero:after{display:none}.slides{width:min(64%,122svh);margin-left:auto}.hero .tags,.hero .dots{right:min(64%,122svh)}.hero .tags{top:0;bottom:34px;align-content:center;font-size:clamp(20px,3.6vw,64px)}.hero .dots{bottom:14px}}.slides:focus-visible{outline:3px solid var(--neon);outline-offset:-3px}
+.hero:after,.tags{pointer-events:none}@media(min-width:600px){.hero{background:var(--bg)}.hero:after{display:none}.slides{width:min(64%,122svh);margin-left:auto}.hero .tags,.hero .dots{right:min(64%,122svh)}.hero .tags{top:0;bottom:34px;align-content:center;font-size:clamp(20px,3.6vw,64px)}.hero .dots{bottom:14px}}.slides:focus-visible{outline:3px solid var(--neon);outline-offset:-3px}
 .dots{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center}
-.dots button{flex:0 1 30px;min-width:0;height:32px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff8c}.dots [aria-current] i{background:var(--neon);width:20px}.dots svg{width:14px;height:14px;fill:#fff}
+.dots button{flex:0 1 30px;min-width:0;height:32px;padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}.dots i{width:9px;height:9px;border-radius:9px;background:var(--ink);opacity:.35}.dots [aria-current] i{background:var(--red);opacity:1;width:20px}.dots svg{width:14px;height:14px;fill:currentColor}
 .tags{position:absolute;z-index:1;left:0;right:0;bottom:38px;display:grid;justify-items:center;font:400 clamp(27px,7.2vw,54px)/1 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--black)}
+.tags .btn{pointer-events:auto;text-transform:none;font:700 17px/1.2 Figtree,system-ui,sans-serif;margin-top:20px;min-height:52px;padding-inline:26px}
 /* A small line mark under the words: the Brooklyn Bridge */
-.bridge{width:3.7em;margin-top:.55em;fill:none;stroke:#f3f5dc;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.bridge{width:3.7em;margin-top:.55em;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .tags span{padding:.18em .32em .22em}
-.tags span:nth-child(1){background:var(--black);color:#f3f5dc;transform:rotate(-3deg);font-size:.72em}
-.tags span:nth-child(2){background:#f3f5dc;transform:rotate(1.5deg);margin-top:-.08em;font-size:1.2em;z-index:1}
+.tags span:nth-child(1){background:light-dark(#1d1717,#f3f5dc);color:light-dark(#f3f5dc,#1d1717);transform:rotate(-3deg);font-size:.72em}
+.tags span:nth-child(2){background:var(--red);color:#fff;transform:rotate(1.5deg);margin-top:-.08em;font-size:1.2em;z-index:1}
 .tags span:nth-child(3){background:var(--neon);transform:rotate(-1.2deg);margin-top:-.12em;z-index:2;font-size:.86em}
-.next{background:var(--red);color:#fff}
-.next .wrap{padding-block:24px 26px;display:grid;gap:16px}
-.next h1{font-size:clamp(32px,8vw,46px)}.next p{font-size:17px}
+/* Who we are, ways to join, stories */
+.about{padding-block:44px 30px;text-align:center;display:grid;gap:14px;justify-items:center}.about h1{font-size:clamp(34px,8vw,48px)}.about p{font-size:clamp(18px,2vw,21px);max-width:36em;text-wrap:pretty}
+.more{font-weight:700;color:var(--redtext);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.way{background:var(--card);border-radius:6px;overflow:hidden}.way .pic{position:relative}.way img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.way .pic:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#1d171700,#1d1717d9)}.way h3{position:absolute;z-index:1;left:14px;bottom:10px;color:#fff;font:400 30px/1.1 Anton,Impact,"Arial Narrow",sans-serif}
+.way button,.way a{display:flex;align-items:center;width:100%;min-height:44px;padding:6px 14px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}.way li+li{border-top:1px solid var(--line)}.way li>*:hover{background:light-dark(#f5efe1,#352825)}
+.stories{display:grid;gap:12px}.story{border:2px dashed light-dark(#b9aa9c,#6f5a50);border-radius:6px;padding:20px 18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:center}
+.story .face{grid-row:span 2;width:96px;height:96px;border-radius:99px;border:2px dashed light-dark(#b9aa9c,#6f5a50);display:grid;place-content:center;text-align:center;font-size:13px;line-height:1.25;color:var(--soft)}
+.story .q{font-size:18px;line-height:1.4;align-self:end}.story .by{align-self:start;color:var(--soft)}
 .block{padding-block:30px}
 .block>h2{margin-bottom:14px}
 .asks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{min-height:44px;padding:8px 15px;border-radius:99px;font-weight:600;font-size:15px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
-.chip[aria-pressed=true]{background:var(--black);color:var(--neon);box-shadow:inset 0 0 0 1.5px light-dark(#1d1717,#edfc00)}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none}
 .rows{background:var(--card);border-radius:6px;overflow:hidden}
 .rows li+li{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:94px minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;padding:14px 14px;min-height:64px}
-.row:hover{background:light-dark(#faf7ee,#352825)}
+.row:hover{background:light-dark(#f5efe1,#352825)}
 .row time,.row .t{font-weight:700;color:var(--redtext);line-height:1.25}
 .row b{display:block;font-size:17px;line-height:1.25}.row small{display:block;font-size:14.5px;color:var(--soft);margin-top:2px}
 .row svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
@@ -77,7 +87,7 @@ main>section{display:none}main>section.on{display:block}
 .map{position:relative;height:380px;background:var(--line);display:grid;place-items:center;text-align:center}.map p{padding:20px}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .places>div{padding:18px 16px 20px;display:grid;gap:4px;justify-items:start}.places>div+div{border-top:1px solid var(--line)}.places .btn{margin-top:10px}
-.cowork{background:var(--card);border-radius:6px;border-top:6px solid var(--neon);overflow:hidden}.cwtext{padding:22px 16px 24px;display:grid;gap:14px}.cwpics{display:grid;grid-template-columns:1fr 1fr;gap:4px}.cwpics img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;aspect-ratio:4/5}.cowork h2+p{margin-top:6px;max-width:52ch}
+.cowork{background:var(--card);border-radius:6px;overflow:hidden;margin-top:16px}.cwtext{padding:22px 16px 24px;display:grid;gap:14px}.cwpics{display:grid;grid-template-columns:1fr 1fr;gap:4px}.cwpics img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;aspect-ratio:4/5}.cowork h2+p{margin-top:6px;max-width:52ch}
 .acamps{display:grid;background:#137f8c;color:#fff;border-radius:6px;overflow:hidden;text-decoration:none}.acamps img{width:100%;aspect-ratio:1200/598;object-fit:cover}.acamps>span{padding:20px 16px 22px;display:grid;gap:8px;justify-items:start}.acamps b{font:400 30px/1.1 Anton,Impact,"Arial Narrow",sans-serif}.acamps .btn{margin-top:6px}
 .hours{font-size:19px;line-height:1.35}.hours b{display:block;font:400 30px/1.15 Anton,Impact,"Arial Narrow",sans-serif}
 
@@ -113,9 +123,9 @@ details[open] summary:after{transform:rotate(225deg)}
 
 /* visit */
 .visit img{width:100%;height:clamp(300px,39vw,600px);object-fit:cover;object-position:50% 63%}
-.neon{background:var(--neon);color:var(--black)}.neon .wrap{padding-block:26px 28px;display:grid;gap:16px}.neon p{font-size:18px}
+.redband{background:var(--red);color:#fff}.redband .wrap{padding-block:26px 28px;display:grid;gap:16px}.redband p{font-size:18px}
 .links{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.links a{display:block;background:var(--card);border-radius:6px;padding:16px;text-decoration:none}.links a:hover{background:light-dark(#faf7ee,#352825)}
+.links a{display:block;background:var(--card);border-radius:6px;padding:16px;text-decoration:none}.links a:hover{background:light-dark(#f5efe1,#352825)}
 .links span{color:var(--soft);overflow-wrap:anywhere}
 
 /* sheet */
@@ -132,14 +142,14 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 @media(min-width:760px){
  body{padding-bottom:0}
  header{position:sticky;top:0;z-index:6}header .wrap{height:68px}
- nav{position:absolute;inset:0 0 auto auto;height:68px;right:max(18px,calc(50vw - 522px));width:540px;background:none;padding:0}
- nav a{height:68px;font-size:15px}nav svg{display:none}
- .next .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:32px}
+ nav{position:absolute;inset:0 0 auto auto;height:68px;right:max(18px,calc(50vw - 522px));width:540px;background:none;border:0;padding:0}
+ nav a{height:68px;font-size:15px}nav a[aria-current]{box-shadow:inset 0 -3px var(--redtext)}nav svg{display:none}
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
+ .ways{grid-template-columns:repeat(4,1fr);gap:16px}.stories{grid-template-columns:repeat(3,1fr);gap:16px}.story{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px}.story .face{grid-row:auto;width:120px;height:120px;margin-bottom:8px}.about{padding-block:64px 44px}
  .acamps{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}.acamps img{height:100%}.acamps>span{padding:24px 28px}
  .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}.cowork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.cwpics{order:2}.cwtext{padding:28px;align-content:center;gap:20px}
- .neon .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .redband .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  dialog{margin:auto;border-radius:10px}
  .row{grid-template-columns:150px minmax(0,1fr) 18px;padding-inline:20px}
 }
@@ -169,14 +179,21 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
   <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-blessing-phone.jpg"><img src="img/slide-blessing.jpg" style="--y:0%" alt="A priest lifting the monstrance in a park in spring while a crowd prays and sings" loading="lazy"></picture></div>
   <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-outreach-phone.jpg"><img src="img/slide-outreach.jpg" style="--y:0%" alt="A missionary talking with guests seated at an outdoor outreach table" loading="lazy"></picture></div>
   <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-rosary-phone.jpg"><img src="img/slide-rosary.jpg" style="--y:52%" alt="One person handing a rosary to another" loading="lazy"></picture></div>
- </div><div class="tags"><span>Encounter God</span><span>Find community</span><span>Build it together</span><svg class="bridge" viewBox="0 4 200 84" aria-hidden="true"><path d="M4 82H196M76 10H124M80 10V82M120 10V82M86 82V44q0-8 5.5-13q5.5 5 5.5 13V82M103 82V44q0-8 5.5-13q5.5 5 5.5 13V82M80 16Q58 70 10 82M68 39.3V82M54 57.1V82M40 68.8V82M120 16Q142 70 190 82M132 39.3V82M146 57.1V82M160 68.8V82"/></svg></div><div class="dots" id="dots"></div></div>
- <div class="next" id="next"></div>
- <div class="wrap block"><h2>What brings you here?</h2><div class="asks" id="asks"></div><ul class="rows" id="askrows"></ul></div>
- <div class="wrap block" style="padding-top:0"><h2>Coming up</h2><div class="cards" id="homecards"></div></div>
- <div class="wrap block" style="padding-top:0" id="acampsbox"><a class="acamps" href="/acamps"><img src="img/acamps.jpg" alt="" loading="lazy"><span><b>Acamps Winter 2027</b><span>February 4 to 7 in the Poconos. Prayer, snow and new friends for college students and young professionals.</span><span class="btn">See what it's about</span></span></a></div>
- <div class="wrap block" style="padding-top:0"><div class="cowork"><div class="cwpics"><img src="img/sh82-coffee.jpg" alt="Three friends smiling at the wooden coffee stand, with coffee in hand" loading="lazy"><img src="img/sh82-counter.jpg" alt="Croissants and a lattice pie on the counter" loading="lazy"></div><div class="cwtext"><div><h2>SH 82 coworking space</h2><p>Bring your work or your studies and settle in for the afternoon. Get things done, and get to know the community while you're here.</p></div>
+ </div><div class="tags"><span>Encounter God</span><span>Find community</span><span>Build it together</span><svg class="bridge" viewBox="0 4 200 84" aria-hidden="true"><path d="M4 82H196M76 10H124M80 10V82M120 10V82M86 82V44q0-8 5.5-13q5.5 5 5.5 13V82M103 82V44q0-8 5.5-13q5.5 5 5.5 13V82M80 16Q58 70 10 82M68 39.3V82M54 57.1V82M40 68.8V82M120 16Q142 70 190 82M132 39.3V82M146 57.1V82M160 68.8V82"/></svg><a class="btn" href="#new">Plan your first visit</a></div><div class="dots" id="dots"></div></div>
+ <div class="wrap about"><h1>Who we are</h1><p>Shalom is an international Catholic community that began in Brazil in 1982. Our mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus. Here in Brooklyn, that looks like prayer groups, Mass, retreats, sports and outreach to people in need.</p><a class="more" href="#new" data-to="shalom">What is Shalom?</a></div>
+ <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a></div></div>
+ <div class="wrap block"><h2>Ways to join</h2><div class="ways" id="ways"></div>
+  <div class="cowork"><div class="cwpics"><img src="img/sh82-coffee.jpg" alt="Three friends smiling at the wooden coffee stand, with coffee in hand" loading="lazy"><img src="img/sh82-counter.jpg" alt="Croissants and a lattice pie on the counter" loading="lazy"></div><div class="cwtext"><div><h2>SH 82 coworking space</h2><p>Bring your work or your studies and settle in for the afternoon. Get things done, and get to know the community while you're here.</p></div>
   <p class="hours"><b>2:30 to 6 PM</b>Tuesday to Friday<br><span class="soft" style="font-size:16px">85 North 15th Street, Brooklyn</span></p>
   <div class="btns"><button class="btn" data-open="cowork">See details</button><a class="btn dark" href="https://www.instagram.com/sh82_newyork/">@sh82_newyork on Instagram</a></div></div></div></div>
+ <!-- Stories: each empty spot takes a photo in .face, a quote in .q and a first name in .by -->
+ <div class="wrap block" id="stories"><h2>Stories</h2><div class="stories">
+  <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
+  <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
+  <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
+ </div></div>
+ <div class="wrap block" id="acampsbox"><div class="acamps"><img src="img/acamps.jpg" alt="Acamps Winter Retreat flyer, February 4 to 7, 2027" loading="lazy"><span><b>Acamps Winter 2027</b><span>February 4 to 7 in the Poconos. Prayer, snow and new friends for college students and young professionals.</span><span class="btns"><a class="btn" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up</a><a class="btn line" href="/acamps">See what it's about</a></span></span></div></div>
+ <div class="redband" style="margin-top:24px"><div class="wrap"><div><h2>Stay in touch</h2><p>Join our group chat, and see what's happening on Instagram.</p></div><div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the WhatsApp group</a><a class="btn line" href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a></div></div></div>
 </section>
 
 <section id="p-week"><div class="wrap">
@@ -208,12 +225,12 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  </ul>
  <div class="block" style="padding-bottom:0"><h2>Church words, in plain English</h2><div class="words" id="words"></div></div>
  </div>
- <div class="band"><div class="wrap"><img src="img/mass.jpg" alt="Sunday Mass at San Damiano Mission, seen from the choir loft"><div><h2>What is Shalom?</h2><p>Shalom is an international Catholic community. It began in Brazil in 1982 and is recognized by the Holy See, the Pope's office in Rome.</p><p>Its mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus.</p><p>In Brooklyn that looks like prayer groups, Mass, retreats, sports, the SH 82 Work Space Café and outreach to people in need. Father Cristiano Pinheiro is the local coordinator and the pastor of San Damiano Mission.</p></div></div></div>
+ <div class="band"><div class="wrap"><img src="img/mass.jpg" alt="Sunday Mass at San Damiano Mission, seen from the choir loft"><div><h2 id="shalom">What is Shalom?</h2><p>Shalom is an international Catholic community. It began in Brazil in 1982 and is recognized by the Holy See, the Pope's office in Rome.</p><p>Its mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus.</p><p>In Brooklyn that looks like prayer groups, Mass, retreats, sports, the SH 82 Work Space Café and outreach to people in need. Father Cristiano Pinheiro is the local coordinator and the pastor of San Damiano Mission.</p></div></div></div>
 </section>
 
 <section id="p-visit" class="visit">
  <picture><source media="(max-width:599px)" srcset="img/visit-phone.jpg"><img src="img/visit.jpg" alt="The brick front and bell tower of San Damiano Mission, with its blue sign"></picture>
- <div class="neon"><div class="wrap"><div><h1>Visit us</h1><p>San Damiano Mission<br>85 North 15th Street, Brooklyn, NY 11222</p></div><div class="btns"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a><button class="btn line" id="copyaddr">Copy address</button></div></div></div>
+ <div class="redband"><div class="wrap"><div><h1>Visit us</h1><p>San Damiano Mission<br>85 North 15th Street, Brooklyn, NY 11222</p></div><div class="btns"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a><button class="btn line" id="copyaddr">Copy address</button></div></div></div>
  <div class="wrap block"><h2>Find Shalom in Brooklyn</h2><div class="find">
   <div class="map"><p class="soft">If the map doesn't show here, tap Get directions.</p><iframe src="https://www.google.com/maps?q=San+Damiano+Mission,+85+North+15th+Street,+Brooklyn,+NY+11222&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing San Damiano Mission at 85 North 15th Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <div class="places"><div><h3>San Damiano Mission</h3><p>85 North 15th Street, Brooklyn, NY 11222</p><p class="soft">Mass, prayer groups and the SH 82 Space. Look for the brick church with the blue sign.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a></div>
@@ -271,7 +288,11 @@ const E={
  korean:{n:'Korean language classes',from:'2027-01-01',to:'2027-06-30',label:'Jan to Jun',img:'korean',when:'Saturdays, 1 to 3 PM, January to June 2027',place:'SH 82 Space, '+SDM,line:'Saturdays, 1 to 3 PM',cta:['Pre-register','https://forms.gle/rKHCKD5XnpQELP6m6'],cost:'$100 a month. If you enroll, you commit to all six months.',w:"46 hours of lessons with professional teachers from Language Trainers, and a certificate at the end. Places are limited. The form shows your interest and doesn't hold a place."},
  outreachmar:{n:'Friends in Need outreach',from:'2027-03-13',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Saturday afternoon, from 2 PM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"We bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-03-13','14:00','','Friends in Need outreach','Social']]}
 };
-const ASK=[['Meet people',['volleyball','e:volley','mass','soccer','basketball','hikes']],['Learn about God',['prayer','bible','ocia']],['Find some quiet',['adoration']],['Talk to a priest',['confession']],['Help others',['e:outreachjan','e:outreachmar']],['Go on an adventure',['e:acamps','hikes']]];
+// Ways to join: photo, title, then what it opens (a weekly thing, an event or a link)
+const WAYS=[['pray','Pray','Sunday Mass at San Damiano Mission',[['mass','Mass'],['prayer','Prayer group'],['adoration','Adoration'],['confession','Confession']]],
+ ['play','Play','A player jumping to hit the ball at a volleyball game',[['volleyball','Volleyball'],['soccer','Soccer'],['basketball','Basketball'],['e:volley','Tournament, Jan 9']]],
+ ['serve','Serve','Volunteers handing out food at an outdoor table',[['e:outreachjan','Outreach, Jan 17'],['e:outreachmar','Outreach, Mar 13'],['#visit','Other ways to help']]],
+ ['hang','Hang out','A big group of friends laughing together in a selfie',[['cowork','SH 82 coworking'],['hikes','Hikes'],['bible','Bible study'],['e:acamps','Acamps retreat']]]];
 
 // Everything runs on New York time, whatever the phone says
 const nyNow=()=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()))p[x.type]=x.value;return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute}};
@@ -297,26 +318,20 @@ const go='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></
 const row=(id,d,s,t,b,sm,now)=>`<li><button class="row" data-open="${id}" data-d="${d}" data-s="${s}"><span class="t">${t}</span><span><b>${b}</b><small>${now?'<span class="now">On now</span> ':''}${sm}</small></span>${go}</button></li>`;
 const short=(d,n)=>d===n?'Today':d===add(n,1)?'Tomorrow':F(d,{weekday:'short',month:'short',day:'numeric'});
 
-let ask=0,day=nyNow().d,kind='All';
+let day=nyNow().d,kind='All';
+// The next three things on the calendar
 function drawNext(){
- const n=nyNow();let o;for(let i=0;i<14&&!o;i++)o=onDay(add(n.d,i)).filter(x=>x.s&&x.id!=='cowork'&&!over(x,n)&&!(x.id==='adoration'&&live(x,n)))[0];
- if(!o)return;const now=live(o,n);
- $('next').innerHTML=`<div class="wrap"><div><p>${now?'On now':'Next up'}</p><h1>${o.n}</h1><p>${rel(o.d,n.d)}, ${span(o.s,o.e)}<br>${A[o.id]?A[o.id].place:o.sub}</p></div><div class="btns"><button class="btn" data-open="${o.id}" data-d="${o.d}" data-s="${o.s}">See details</button><a class="btn line" href="#week">See the week</a></div></div>`;
+ const n=nyNow(),l=[];for(let i=0;i<14&&l.length<3;i++)l.push(...onDay(add(n.d,i)).filter(x=>x.s&&x.id!=='cowork'&&!over(x,n)&&!(x.id==='adoration'&&live(x,n))));
+ $('soon').innerHTML=l.slice(0,3).map(o=>row(o.id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),o.n,o.sub,live(o,n))).join('');
 }
-function drawAsk(){
+function drawWays(){
  const n=nyNow();
- $('asks').innerHTML=ASK.map((a,i)=>`<button class="chip" data-ask="${i}" aria-pressed="${i===ask}">${a[0]}</button>`).join('');
- $('askrows').innerHTML=ASK[ask][1].map(id=>{
-  if(id.startsWith('e:')){const e=E[id.slice(2)];return last(e)<n.d?'':row(id,'','',F(e.from,{month:'short',day:'numeric'}),e.n,e.line)}
-  const a=A[id],o=nextOf(id,n);return o?row(id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),a.n,o.sub,live(o,n)):row(id,'','',id==='running'?'Feb 2027':id==='ocia'?'Online':id==='bible'?'Monthly':'Seasonal',a.n,a.when)}).join('')
-  ||`<li class="row" style="display:block">New dates are on their way. Ask in the <a href="${WA}">group chat</a>.</li>`;
+ $('ways').innerHTML=WAYS.map(([img,t,alt,l])=>`<div class="way"><div class="pic"><img src="img/way-${img}.jpg" alt="${alt}" loading="lazy"><h3>${t}</h3></div><ul>${l.filter(([i])=>!i.startsWith('e:')||last(E[i.slice(2)])>=n.d).map(([i,x])=>`<li>${i[0]==='#'?`<a href="${i}">${x}</a>`:`<button data-open="${i}">${x}</button>`}</li>`).join('')}</ul></div>`).join('');
 }
 const card=([id,e])=>`<button class="card" data-open="e:${id}"><span class="pic"><img src="img/${e.img}.jpg" alt="" loading="lazy"${e.pos?` style="object-position:${e.pos}"`:''}><span class="date">${e.label||F(e.from,{month:'short',day:'numeric'})+(e.to?' to '+F(e.to,{day:'numeric'}):'')}</span></span><span class="in"><h3>${e.n}</h3><span class="soft">${e.line}</span></span></button>`;
 function drawCards(){
  const n=nyNow(),l=Object.entries(E).filter(([,e])=>last(e)>=n.d);
  $('cards').innerHTML=l.map(card).join('')||'<p>Nothing is on the calendar right now. The week still has Mass, prayer groups and sports.</p>';
- const h=l.filter(([i])=>i!=='korean'&&i!=='acamps').slice(0,3),a=l.find(([i])=>i==='acamps');if(a)h.splice(2,1,a);
- $('homecards').innerHTML=h.map(card).join('');
 }
 function drawWeek(){
  const n=nyNow();if(day<n.d)day=n.d;
@@ -359,11 +374,11 @@ function open(id,d,s){
 }
 async function copy(b,text,el){try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1800)}catch(e){if(el){el.focus();el.select()}else b.textContent='85 North 15th Street, Brooklyn, NY 11222'}}
 document.addEventListener('click',e=>{
+ const to=e.target.closest('a[data-to]');if(to)setTimeout(()=>{scrollTo(0,$(to.dataset.to).getBoundingClientRect().top+scrollY-90)},60);
  if(e.target===$('dlg'))return $('dlg').close();
  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.open)open(s.open,s.d,s.s);
  else if('close'in s)$('dlg').close();
- else if(s.ask){ask=+s.ask;drawAsk();document.querySelector(`[data-ask="${ask}"]`).focus({preventScroll:true})}
  else if(s.day){const x=$('days').scrollLeft;day=s.day;drawWeek();$('days').scrollLeft=x;document.querySelector(`[data-day="${day}"]`).focus({preventScroll:true})}
  else if(s.kind){const x=$('days').scrollLeft;kind=s.kind;drawWeek();$('days').scrollLeft=x;document.querySelector(`[data-kind="${kind}"]`).focus({preventScroll:true})}
  else if(s.copy)copy(b,$(s.copy).value,$(s.copy));
@@ -378,7 +393,7 @@ function route(first){
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  if($('dlg').open)$('dlg').close();if(first!==true)scrollTo(0,0);
 }
-const draw=()=>{drawNext();drawAsk();drawCards();drawWeek();$('acampsbox').hidden=nyNow().d>E.acamps.to};
+const draw=()=>{drawNext();drawWays();drawCards();drawWeek();$('acampsbox').hidden=nyNow().d>E.acamps.to};
 draw();route(true);addEventListener('hashchange',route);
 // Cover photos: a new one every 3 seconds, until someone presses pause
 {const s=$('slides'),d=$('dots'),n=s.children.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=!calm,t;
