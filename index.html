@@ -322,7 +322,7 @@ let day=nyNow().d,kind='All';
 // The next three things on the calendar
 function drawNext(){
  const n=nyNow(),l=[];for(let i=0;i<14&&l.length<3;i++)l.push(...onDay(add(n.d,i)).filter(x=>x.s&&x.id!=='cowork'&&!over(x,n)&&!(x.id==='adoration'&&live(x,n))));
- $('soon').innerHTML=l.slice(0,3).map(o=>row(o.id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),o.n,o.sub,live(o,n))).join('');
+ $('soon').innerHTML=l.slice(0,3).map(o=>row(o.id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),o.n,[...new Set([A[o.id]?A[o.id].place:o.sub,o.sub])].join('<br>'),live(o,n))).join('');
 }
 function drawWays(){
  const n=nyNow();
