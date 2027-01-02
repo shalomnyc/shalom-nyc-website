@@ -203,8 +203,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  <div class="bishop"><figure class="wrap"><img src="img/bishop-massa.jpg" alt="Bishop James Massa smiling in his portrait" width="720" height="898" loading="lazy"><blockquote><p class="big">Shalom is an <span>oasis.</span><br>A place to find “peace.”</p><p>“May this community of disciples, in the heart of New York, continue to grow and be the channel of the Lord’s peace for our young adults and other neighbors in Brooklyn and Queens.”</p></blockquote><figcaption><b>Bishop James Massa</b>Auxiliary Bishop of Brooklyn</figcaption></figure></div>
  <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a></div></div>
  <div class="wrap block" id="prayergroups"><div class="pgroups"><img src="img/prayer-flyer.jpg" alt="Prayer Groups flyer for college students and young professionals: Saturdays at 5:15 PM, followed by a social" width="1000" height="1250" loading="lazy"><div class="pgtext"><div><h2>Prayer groups</h2><p>Every week we pray together, listen to God's Word and get to know each other. Come as you are. You don't need any experience.</p></div>
-  <ul><li><b>Thursdays, 7:30 PM</b>After the 6:15 PM Mass</li><li><b>Saturdays, 5:15 PM</b>After the 4 PM Mass, with a hangout at 7:30 PM</li><li><b>Online, Thursdays, 8 PM</b>On Zoom, if you can't come in person. Ask for the link in the group chat.</li></ul>
-  <p class="soft">In person at 85 North 15th Street, Brooklyn</p>
+  <ul><li><b>Thursdays, 7:30 PM</b>At 21 Nassau Avenue, after the 6:15 PM Mass</li><li><b>Saturdays, 5:15 PM</b>After the 4 PM Mass, with a hangout at 7:30 PM</li><li><b>Online, Thursdays, 8 PM</b>On Zoom, if you can't come in person. Ask for the link in the group chat.</li></ul>
+  <p class="soft">21 Nassau Avenue is part of the same place as the church at 85 North 15th Street, Brooklyn.</p>
   <div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the group chat</a><button class="btn line" data-open="prayer">See details</button></div></div></div></div>
  <div class="wrap block"><h2>Ways to join</h2><div class="ways" id="ways"></div>
   <div class="cowork"><div class="cwpics"><img src="img/sh82-coffee.jpg" alt="Three friends smiling at the wooden coffee stand, with coffee in hand" loading="lazy"><img src="img/sh82-counter.jpg" alt="Croissants and a lattice pie on the counter" loading="lazy"></div><div class="cwtext"><div><h2>SH 82 coworking space</h2><p>Bring your work or your studies and settle in for the afternoon. Get things done, and get to know the community while you're here.</p></div>
@@ -263,7 +263,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  <figure class="wrap block pastor"><img src="img/fr-cristiano.jpg" alt="Fr. Cristiano Pinheiro laughing with joy as he lifts the monstrance" width="840" height="1032" loading="lazy"><blockquote>“I’m going to preach about a Love that’s greater than everything. A Love that embraces everyone and has the power to change anything.”</blockquote><figcaption><b>Fr. Cristiano Pinheiro</b>Pastor of San Damiano Mission</figcaption></figure>
  <div class="wrap block"><h2>Find Shalom in Brooklyn</h2><div class="find">
   <div class="map"><p class="soft">If the map doesn't show here, tap Get directions.</p><iframe src="https://www.google.com/maps?q=San+Damiano+Mission,+85+North+15th+Street,+Brooklyn,+NY+11222&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing San Damiano Mission at 85 North 15th Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-  <div class="places"><div><h3>San Damiano Mission</h3><p>85 North 15th Street, Brooklyn, NY 11222</p><p class="soft">Mass, prayer groups and the SH 82 Space. Look for the brick church with the blue sign.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a></div>
+  <div class="places"><div><h3>San Damiano Mission</h3><p>85 North 15th Street, Brooklyn, NY 11222</p><p class="soft">Mass, prayer groups and the SH 82 Space. Look for the brick church with the blue sign. Thursday prayer groups meet at 21 Nassau Avenue, which is part of the same place.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a></div>
   <div><h3>SH 82 Sports</h3><p>24 N Henry Street, Brooklyn, NY 11222</p><p class="soft">Volleyball, soccer and basketball.</p><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=24%20N%20Henry%20Street%2C%20Brooklyn%2C%20NY%2011222">Directions to sports</a></div></div>
  </div></div>
  <div class="wrap block" style="padding-top:0"><h2>Stay in touch</h2><div class="links">
@@ -285,14 +285,16 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 <script>
 {
 const $=i=>document.getElementById(i);
-const SDM='85 North 15th Street, Brooklyn',GYM='24 N Henry Street, Brooklyn';
+const SDM='85 North 15th Street, Brooklyn',GYM='24 N Henry Street, Brooklyn',NAS='21 Nassau Avenue, Brooklyn';
 const FLY='SH 82 Sports flyer: volleyball on Tuesdays at 7:30 PM, soccer on Sundays at 3:30 PM, basketball on Sundays at 5:30 PM';
 const WA='https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe',WAS='https://chat.whatsapp.com/Fd8B71yK3oSIdcfaNRiZA3';
 // Weekly rhythm. days: weekday (0 = Sunday), start, end (24 h; end may be missing)
+// pl: the place on one weekday (0 is Sunday), when it isn't the usual one
+const at=(a,d)=>a.pl&&d&&a.pl[dt(d).getUTCDay()]||a.place;
 const A={
  mass:{n:'Mass',k:'Mass',img:'mass',place:SDM,d:[[0,'12:15'],[4,'18:15'],[5,'18:15'],[6,'16:00']],s:{0:'Brunch together afterwards',6:"Counts as Sunday's Mass"},
   w:"The main Catholic gathering: songs, readings from the Bible, a short talk and Communion. Come as you are and sit wherever you like. If you aren't Catholic, you're welcome to stay in your seat during Communion. On Sundays everyone shares brunch afterwards."},
- prayer:{n:'Prayer group',k:'Prayer',img:'group',place:SDM,d:[[4,'19:30'],[6,'17:15']],s:{4:'After the 6:15 PM Mass',6:'After the 4 PM Mass'},off:['2027-01-02'],cta:['Join the group chat',WA],
+ prayer:{n:'Prayer group',k:'Prayer',img:'group',place:SDM,pl:{4:NAS},d:[[4,'19:30'],[6,'17:15']],s:{4:'After the 6:15 PM Mass',6:'After the 4 PM Mass'},off:['2027-01-02'],cta:['Join the group chat',WA],
   w:"A weekly evening to pray together and grow in faith with other people. It's a good way to get to know the community, and you don't need any experience."},
  adoration:{n:'Adoration',k:'Prayer',img:'adoration',place:SDM,d:[[4,'18:45','19:30'],[5,'09:00','18:00'],[0,'13:30','17:00']],s:{},
   w:"Quiet time in the church in front of the Eucharist, the consecrated bread that Catholics believe is Jesus himself. Sit, think, pray or just rest, and stay for as long as you like."},
@@ -337,7 +339,7 @@ const last=e=>e.to||e.from;
 
 function onDay(d){
  const out=[],wd=dt(d).getUTCDay(),ev=Object.entries(E),shut=ev.some(([,e])=>e.closed&&e.from===d);
- if(!shut)for(const[id,a]of Object.entries(A))for(const x of a.d||[])if(x[0]===wd&&!(a.off||[]).includes(d))out.push({id,d,s:x[1],e:x[2]||'',n:a.n,k:a.k,sub:a.s[wd]||(a.k==='Sports'?GYM:SDM)});
+ if(!shut)for(const[id,a]of Object.entries(A))for(const x of a.d||[])if(x[0]===wd&&!(a.off||[]).includes(d))out.push({id,d,s:x[1],e:x[2]||'',n:a.n,k:a.k,sub:a.s[wd]||(a.k==='Sports'?GYM:SDM),pl:at(a,d)});
  for(const[id,e]of ev){for(const x of e.steps||[])if(x[0]===d&&!x[5])out.push({id:'e:'+id,d,s:x[1],e:x[2],n:id==='volley'?e.n:x[3],k:x[4],sub:e.nomap?e.line:e.place});
   if(id==='acamps'&&d>=e.from&&d<=e.to)out.push({id:'e:acamps',d,s:'',e:'',n:e.n,k:'Social',sub:'Retreat in Pennsylvania'})}
  return out.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
@@ -353,7 +355,7 @@ let day=nyNow().d,kind='All';
 // The next three things on the calendar
 function drawNext(){
  const n=nyNow(),l=[];for(let i=0;i<14&&l.length<3;i++)l.push(...onDay(add(n.d,i)).filter(x=>x.s&&x.id!=='cowork'&&!over(x,n)&&!(x.id==='adoration'&&live(x,n))));
- $('soon').innerHTML=l.slice(0,3).map(o=>row(o.id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),o.n,[...new Set([A[o.id]?A[o.id].place:o.sub,o.sub])].join('<br>'),live(o,n))).join('');
+ $('soon').innerHTML=l.slice(0,3).map(o=>row(o.id,o.d,o.s,short(o.d,n.d)+'<br>'+tm(o.s),o.n,[...new Set([o.pl||o.sub,o.sub])].join('<br>'),live(o,n))).join('');
 }
 function drawWays(){
  const n=nyNow();
@@ -372,7 +374,7 @@ function drawWeek(){
  const shut=Object.values(E).find(e=>e.closed&&e.from===day);
  $('daynote').innerHTML=shut?`<p class="note">This is a special day, so the usual ${F(day,{weekday:'long'})} times aren't shown.</p>`:'';
  const all=onDay(day),l=all.filter(o=>kind==='All'||o.k===kind);
- $('dayrows').innerHTML=l.map(o=>row(o.id,o.d,o.s,o.s?tm(o.s)+(o.e?`<br><span style="font-weight:500">to ${tm(o.e)}</span>`:''):'All day',o.n,o.sub,live(o,n))).join('')
+ $('dayrows').innerHTML=l.map(o=>row(o.id,o.d,o.s,o.s?tm(o.s)+(o.e?`<br><span style="font-weight:500">to ${tm(o.e)}</span>`:''):'All day',o.n,(o.pl&&o.pl!==A[o.id].place?o.pl+'<br>':'')+o.sub,live(o,n))).join('')
   ||`<li class="row" style="display:block">${all.length?`No ${kind.toLowerCase()} on this day. Try another one.`:'Nothing regular on this day. Tuesdays have volleyball, and Thursday to Sunday are the busiest.'}</li>`;
 }
 $('words').innerHTML=['mass','prayer','adoration','confession','bible','ocia'].map(id=>{const a=A[id];return`<details${id==='mass'?' open':''}><summary>${a.n}</summary><div class="a"><p>${a.w}</p><div><button class="btn dark" data-open="${id}">See times</button></div></div></details>`}).join('');
@@ -387,18 +389,18 @@ function open(id,d,s){
  else if(x.d){when='<ul>'+[...x.d].sort((a,b)=>(a[0]+6)%7-(b[0]+6)%7).map(p=>`<li><b>${DN[p[0]]}</b><span>${span(p[1],p[2])}</span></li>`).join('')+'</ul>';if(d)date=long(d)+' at '+tm(s);
   const sp=x.k==='Sports'?[]:Object.values(E).filter(e=>e.closed&&e.from>=n.d&&e.from<add(n.d,14));if(sp.length)when+=`<p class="note" style="margin:8px 0 0">These days are different:${sp.map(e=>`<br><b>${F(e.from,{month:'long',day:'numeric'})}:</b> ${e.line}`).join('')}</p>`}
  else when=date=x.when;
- const t0=ev&&x.steps?x.steps[0][1]:s,d0=ev?x.from:d;
- const inv=d0&&id!=='e:korean'?`Want to come with me? ${x.n} at Shalom, ${date}${ev&&t0?' at '+tm(t0):''}.${x.nomap?'':' '+x.place+'.'}`:`${x.n} at Shalom in Brooklyn: ${date.replace(/\.$/,'')}. Want to check it out with me?`;
+ const t0=ev&&x.steps?x.steps[0][1]:s,d0=ev?x.from:d,pl=at(x,d);
+ const inv=d0&&id!=='e:korean'?`Want to come with me? ${x.n} at Shalom, ${date}${ev&&t0?' at '+tm(t0):''}.${x.nomap?'':' '+pl+'.'}`:`${x.n} at Shalom in Brooklyn: ${date.replace(/\.$/,'')}. Want to check it out with me?`;
  // Google Calendar link: timed when a start is known, all day for the retreat
  let cal='';const z=v=>v.replace(/[-:]/g,'');
- if(d0&&id!=='e:korean'){const base='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/New_York&text='+encodeURIComponent(x.n+' (Shalom)')+(x.nomap?'':'&location='+encodeURIComponent(x.place));
+ if(d0&&id!=='e:korean'){const base='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/New_York&text='+encodeURIComponent(x.n+' (Shalom)')+(x.nomap?'':'&location='+encodeURIComponent(pl));
   if(t0){const st=ev?x.steps.filter(q=>!q[5]):null,l=st?st[st.length-1]:null;let em=l?(l[2]?mins(l[2]):mins(l[1])+60):0;
    if(!ev){const p=x.d.find(q=>q[0]===dt(d).getUTCDay()&&q[1]===s)||[];em=p[2]?mins(p[2]):mins(s)+60}
    const ed=em>=1440?add(d0,1):d0;em%=1440;const et=String(em/60|0).padStart(2,'0')+String(em%60).padStart(2,'0');
    cal=base+`&dates=${z(d0)}T${z(t0)}00/${z(ed)}T${et}00`}
   else if(x.to)cal=base+`&dates=${z(x.from)}/${z(add(x.to,1))}`}
- const map=!x.nomap&&!['ocia','hikes','running'].includes(id)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.place.replace('SH 82 Space, ','')+(x.place.includes('PA ')?'':', NY 11222')):'';
- $('dlg').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${x.img?`<img src="img/${x.img}.jpg" alt=""${x.pos?` style="object-position:${x.pos}"`:''}>`:''}<div class="sheet${x.img?'':' nopic'}"><h2 id="dlgt">${x.n}</h2><p>${x.w}</p><dl><div><dt>When</dt><dd>${when}</dd></div><div><dt>Where</dt><dd>${x.place}${x.k==='Sports'&&x.d?'. In summer, McCarren Park.':''}</dd></div>${x.cost?`<div><dt>Cost</dt><dd>${x.cost}</dd></div>`:''}</dl>
+ const map=!x.nomap&&!['ocia','hikes','running'].includes(id)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pl.replace('SH 82 Space, ','')+(pl.includes('PA ')?'':', NY 11222')):'';
+ $('dlg').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${x.img?`<img src="img/${x.img}.jpg" alt=""${x.pos?` style="object-position:${x.pos}"`:''}>`:''}<div class="sheet${x.img?'':' nopic'}"><h2 id="dlgt">${x.n}</h2><p>${x.w}</p><dl><div><dt>When</dt><dd>${when}</dd></div><div><dt>Where</dt><dd>${x.pl?'<ul>'+x.d.map(p=>`<li><b>${DN[p[0]]}</b><span>${x.pl[p[0]]||x.place}</span></li>`).join('')+'</ul>Both addresses are part of the same place.':x.place}${x.k==='Sports'&&x.d?'. In summer, McCarren Park.':''}</dd></div>${x.cost?`<div><dt>Cost</dt><dd>${x.cost}</dd></div>`:''}</dl>
  <div class="btns">${x.cta?`<a class="btn" href="${x.cta[1]}">${x.cta[0]}</a>`:''}${x.cta2?`<a class="btn dark" href="${x.cta2[1]}">${x.cta2[0]}</a>`:''}${map?`<a class="btn dark" href="${map}">Directions</a>`:''}${cal?`<a class="btn dark" href="${cal}">Add to Google Calendar</a>`:''}</div>${x.mail?'<p class="soft">Or write to shalomnewyork@comshalom.org.</p>':''}${x.flyer?`<img class="flyer" src="img/${x.fimg||x.img}.jpg" alt="${x.flyer}">`:''}
  <div class="invite"><label for="inv">Invite a friend</label><textarea id="inv">${inv}</textarea><div><button class="btn line" data-copy="inv">Copy invitation</button></div></div></div>`;
  $('dlg').showModal();$('dlg').scrollTop=0;
