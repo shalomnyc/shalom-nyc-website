@@ -63,8 +63,8 @@ main>section{display:none}main>section.on{display:block}
 .about{padding-block:44px 30px;text-align:center;display:grid;gap:14px;justify-items:center}.about h1{font-size:clamp(34px,8vw,48px)}.about p{font-size:clamp(18px,2vw,21px);max-width:36em;text-wrap:pretty}
 .more{font-weight:700;color:var(--redtext);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.way{background:var(--card);border-radius:6px;overflow:hidden}.way .pic{position:relative}.way img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.way .pic:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#1d171700,#1d1717d9)}.way h3{position:absolute;z-index:1;left:14px;bottom:10px;color:#fff;font:400 30px/1.1 Anton,Impact,"Arial Narrow",sans-serif}
+.way{background:var(--card);border-radius:6px;overflow:hidden}.way img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.way h3{padding:12px 14px 6px;font:400 28px/1.1 Anton,Impact,"Arial Narrow",sans-serif}
 .way button,.way a{display:flex;align-items:center;width:100%;min-height:44px;padding:6px 14px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}.way li+li{border-top:1px solid var(--line)}.way li>*:hover{background:light-dark(#f5efe1,#352825)}
 .stories{display:grid;gap:12px}.story{border:2px dashed light-dark(#b9aa9c,#6f5a50);border-radius:6px;padding:20px 18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:center}
 .story .face{grid-row:span 2;width:96px;height:96px;border-radius:99px;border:2px dashed light-dark(#b9aa9c,#6f5a50);display:grid;place-content:center;text-align:center;font-size:13px;line-height:1.25;color:var(--soft)}
@@ -256,6 +256,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 {
 const $=i=>document.getElementById(i);
 const SDM='85 North 15th Street, Brooklyn',GYM='24 N Henry Street, Brooklyn';
+const FLY='SH 82 Sports flyer: volleyball on Tuesdays at 7:30 PM, soccer on Sundays at 3:30 PM, basketball on Sundays at 5:30 PM';
 const WA='https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe',WAS='https://chat.whatsapp.com/Fd8B71yK3oSIdcfaNRiZA3';
 // Weekly rhythm. days: weekday (0 = Sunday), start, end (24 h; end may be missing)
 const A={
@@ -267,9 +268,9 @@ const A={
   w:"Quiet time in the church in front of the Eucharist, the consecrated bread that Catholics believe is Jesus himself. Sit, think, pray or just rest, and stay for as long as you like."},
  confession:{n:'Confession',k:'Confession',img:'church',place:SDM,d:[[4,'18:45','19:30'],[5,'17:00','18:00'],[6,'17:00','18:00'],[0,'11:00','12:00']],s:{},
   w:"A private talk with a priest. You tell God what you're sorry for, and the priest gives you God's forgiveness. If it has been years, say so at the start and he'll help you through it."},
- volleyball:{n:'Volleyball',k:'Sports',img:'sports',place:GYM,d:[[2,'19:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
- soccer:{n:'Soccer',k:'Sports',img:'sports',place:GYM,d:[[0,'15:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
- basketball:{n:'Basketball',k:'Sports',img:'sports',place:GYM,d:[[0,'17:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
+ volleyball:{n:'Volleyball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[2,'19:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
+ soccer:{n:'Soccer',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'15:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
+ basketball:{n:'Basketball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'17:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
  bible:{n:'Bible Club',k:'Prayer',place:SDM,when:'One Sunday a month, 10:30 to 11:45 AM',cta:['Ask for the next date',WA],w:"Reading a part of the Bible together and talking about what it says. It finishes just before the 12:15 PM Mass, so you can stay for that too."},
  ocia:{n:'Becoming Catholic (OCIA)',k:'Prayer',img:'ocia',place:'Online',when:'Tuesday evenings. The next preparation starts in August 2027.',cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1,w:"OCIA is the path for adults who want to become Catholic. The letters stand for Order of Christian Initiation of Adults."},
  // off: dates it isn't listed on the week page
@@ -289,10 +290,10 @@ const E={
  outreachmar:{n:'Friends in Need outreach',from:'2027-03-13',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Saturday afternoon, from 2 PM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"We bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-03-13','14:00','','Friends in Need outreach','Social']]}
 };
 // Ways to join: photo, title, then what it opens (a weekly thing, an event or a link)
-const WAYS=[['pray','Pray','Sunday Mass at San Damiano Mission',[['mass','Mass'],['prayer','Prayer group'],['adoration','Adoration'],['confession','Confession']]],
- ['play','Play','A player jumping to hit the ball at a volleyball game',[['volleyball','Volleyball'],['soccer','Soccer'],['basketball','Basketball'],['e:volley','Tournament, Jan 9']]],
- ['serve','Serve','Volunteers handing out food at an outdoor table',[['e:outreachjan','Outreach, Jan 17'],['e:outreachmar','Outreach, Mar 13'],['#visit','Other ways to help']]],
- ['hang','Hang out','A big group of friends laughing together in a selfie',[['cowork','SH 82 coworking'],['hikes','Hikes'],['bible','Bible Club'],['e:acamps','Acamps retreat']]]];
+const WAYS=[['way-pray','Pray','Sunday Mass at San Damiano Mission',[['mass','Mass'],['prayer','Prayer group'],['adoration','Adoration'],['confession','Confession']]],
+ ['sports-flyer','Play','SH 82 Sports flyer: volleyball on Tuesdays at 7:30 PM, soccer on Sundays at 3:30 PM, basketball on Sundays at 5:30 PM',[['volleyball','Volleyball'],['soccer','Soccer'],['basketball','Basketball'],['e:volley','Tournament, Jan 9']]],
+ ['way-serve','Serve','Volunteers handing out food at an outdoor table',[['e:outreachjan','Outreach, Jan 17'],['e:outreachmar','Outreach, Mar 13'],['#visit','Other ways to help']]],
+ ['way-hang','Hang out','A big group of friends laughing together in a selfie',[['cowork','SH 82 coworking'],['hikes','Hikes'],['bible','Bible Club'],['e:acamps','Acamps retreat']]]];
 
 // Everything runs on New York time, whatever the phone says
 const nyNow=()=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()))p[x.type]=x.value;return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute}};
@@ -326,7 +327,7 @@ function drawNext(){
 }
 function drawWays(){
  const n=nyNow();
- $('ways').innerHTML=WAYS.map(([img,t,alt,l])=>`<div class="way"><div class="pic"><img src="img/way-${img}.jpg" alt="${alt}" loading="lazy"><h3>${t}</h3></div><ul>${l.filter(([i])=>!i.startsWith('e:')||last(E[i.slice(2)])>=n.d).map(([i,x])=>`<li>${i[0]==='#'?`<a href="${i}">${x}</a>`:`<button data-open="${i}">${x}</button>`}</li>`).join('')}</ul></div>`).join('');
+ $('ways').innerHTML=WAYS.map(([img,t,alt,l])=>`<div class="way"><img src="img/${img}.jpg" alt="${alt}" loading="lazy"><h3>${t}</h3><ul>${l.filter(([i])=>!i.startsWith('e:')||last(E[i.slice(2)])>=n.d).map(([i,x])=>`<li>${i[0]==='#'?`<a href="${i}">${x}</a>`:`<button data-open="${i}">${x}</button>`}</li>`).join('')}</ul></div>`).join('');
 }
 const card=([id,e])=>`<button class="card" data-open="e:${id}"><span class="pic"><img src="img/${e.img}.jpg" alt="" loading="lazy"${e.pos?` style="object-position:${e.pos}"`:''}><span class="date">${e.label||F(e.from,{month:'short',day:'numeric'})+(e.to?' to '+F(e.to,{day:'numeric'}):'')}</span></span><span class="in"><h3>${e.n}</h3><span class="soft">${e.line}</span></span></button>`;
 function drawCards(){
@@ -368,7 +369,7 @@ function open(id,d,s){
   else if(x.to)cal=base+`&dates=${z(x.from)}/${z(add(x.to,1))}`}
  const map=!x.nomap&&!['ocia','hikes','running'].includes(id)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.place.replace('SH 82 Space, ','')+(x.place.includes('PA ')?'':', NY 11222')):'';
  $('dlg').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${x.img?`<img src="img/${x.img}.jpg" alt=""${x.pos?` style="object-position:${x.pos}"`:''}>`:''}<div class="sheet${x.img?'':' nopic'}"><h2 id="dlgt">${x.n}</h2><p>${x.w}</p><dl><div><dt>When</dt><dd>${when}</dd></div><div><dt>Where</dt><dd>${x.place}${x.k==='Sports'&&x.d?'. In summer, McCarren Park.':''}</dd></div>${x.cost?`<div><dt>Cost</dt><dd>${x.cost}</dd></div>`:''}</dl>
- <div class="btns">${x.cta?`<a class="btn" href="${x.cta[1]}">${x.cta[0]}</a>`:''}${x.cta2?`<a class="btn dark" href="${x.cta2[1]}">${x.cta2[0]}</a>`:''}${map?`<a class="btn dark" href="${map}">Directions</a>`:''}${cal?`<a class="btn dark" href="${cal}">Add to Google Calendar</a>`:''}</div>${x.mail?'<p class="soft">Or write to shalomnewyork@comshalom.org.</p>':''}${x.flyer?`<img class="flyer" src="img/${x.img}.jpg" alt="${x.flyer}">`:''}
+ <div class="btns">${x.cta?`<a class="btn" href="${x.cta[1]}">${x.cta[0]}</a>`:''}${x.cta2?`<a class="btn dark" href="${x.cta2[1]}">${x.cta2[0]}</a>`:''}${map?`<a class="btn dark" href="${map}">Directions</a>`:''}${cal?`<a class="btn dark" href="${cal}">Add to Google Calendar</a>`:''}</div>${x.mail?'<p class="soft">Or write to shalomnewyork@comshalom.org.</p>':''}${x.flyer?`<img class="flyer" src="img/${x.fimg||x.img}.jpg" alt="${x.flyer}">`:''}
  <div class="invite"><label for="inv">Invite a friend</label><textarea id="inv">${inv}</textarea><div><button class="btn line" data-copy="inv">Copy invitation</button></div></div></div>`;
  $('dlg').showModal();$('dlg').scrollTop=0;
 }
