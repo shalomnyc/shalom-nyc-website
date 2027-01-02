@@ -44,10 +44,10 @@ main>section{display:none}main>section.on{display:block}
 .hero{position:relative;background:#3a2118;overflow:hidden}
 .hero img{display:block;width:100%;height:clamp(330px,60vw,540px);object-fit:cover;object-position:0 70%}@media(max-width:599px){.hero img{height:380px;object-position:50% 0}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#1d171700 35%,#1d1717a6)}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.slides picture{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.hero:after,.tags{pointer-events:none}@media(min-width:600px){.slides picture+picture img{object-position:50% 50%}}.slides:focus-visible{outline:3px solid var(--neon);outline-offset:-3px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}.sl{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.sl small{position:absolute;top:8px;right:8px;padding:2px 7px;border-radius:4px;background:#1d1717a6;color:#fff;font-size:12px}
+.hero:after,.tags{pointer-events:none}@media(min-width:600px){.sl:not(.c) img{object-position:50% 50%}}.slides:focus-visible{outline:3px solid var(--neon);outline-offset:-3px}
 .dots{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center}
-.dots button{width:30px;height:32px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff8c}.dots [aria-current] i{background:var(--neon);width:20px}.dots svg{width:14px;height:14px;fill:#fff}
+.dots button{flex:0 1 30px;min-width:0;height:32px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.dots i{width:9px;height:9px;border-radius:9px;background:#ffffff8c}.dots [aria-current] i{background:var(--neon);width:20px}.dots svg{width:14px;height:14px;fill:#fff}
 .tags{position:absolute;z-index:1;left:0;right:0;bottom:38px;display:grid;justify-items:center;font:400 clamp(27px,7.2vw,54px)/1 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--black)}
 .tags span{padding:.18em .32em .22em}
 .tags span:nth-child(1){background:var(--black);color:#f3f5dc;transform:rotate(-3deg);font-size:.72em}
@@ -157,10 +157,16 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 <main>
 <section id="p-home">
  <div class="hero" role="group" aria-label="Photos of life at Shalom"><div class="slides" id="slides" tabindex="0">
-  <picture><source media="(max-width:599px)" srcset="img/cheer-phone.jpg"><img src="img/cheer.jpg" alt="A crowd cheering together at an outdoor watch party in the Shalom courtyard"></picture>
-  <picture><source media="(max-width:599px)" srcset="img/slide-community-phone.jpg"><img src="img/slide-community.jpg" alt="A smiling group of young adults with a volleyball after a game outdoors" loading="lazy"></picture>
-  <picture><source media="(max-width:599px)" srcset="img/slide-prayer-phone.jpg"><img src="img/slide-prayer.jpg" alt="Eucharistic adoration outdoors at night, with the Empire State Building lit up behind" loading="lazy"></picture>
-  <picture><source media="(max-width:599px)" srcset="img/slide-bikes-phone.jpg"><img src="img/slide-bikes.jpg" alt="Friends laughing together on their bikes in front of San Damiano Mission" loading="lazy"></picture>
+  <div class="sl c"><picture><source media="(max-width:599px)" srcset="img/cheer-phone.jpg"><img src="img/cheer.jpg" alt="A crowd cheering together at an outdoor watch party in the Shalom courtyard"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-hands-phone.jpg"><img src="img/slide-hands.jpg" alt="People singing in prayer with their hands raised" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-community-phone.jpg"><img src="img/slide-community.jpg" alt="A smiling group of young adults with a volleyball after a game outdoors" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-prayer-phone.jpg"><img src="img/slide-prayer.jpg" alt="Eucharistic adoration outdoors at night, with the Empire State Building lit up behind" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-selfie-phone.jpg"><img src="img/slide-selfie.jpg" alt="A big group of friends laughing together in a selfie at night" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-mural-phone.jpg"><img src="img/slide-mural.jpg" alt="A smiling artist painting a mural of Jesus on a brick wall" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-bikes-phone.jpg"><img src="img/slide-bikes.jpg" alt="Friends laughing together on their bikes in front of San Damiano Mission" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-singing-phone.jpg"><img src="img/slide-singing.jpg" alt="Volunteers singing and clapping together" loading="lazy"></picture></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-trophy-phone.jpg"><img src="img/slide-trophy.jpg" alt="A volleyball team smiling with the 2026 champion trophy" loading="lazy"></picture><small>© Mike.canvas / Shalomnewyork</small></div>
+  <div class="sl"><picture><source media="(max-width:599px)" srcset="img/slide-acamps-phone.jpg"><img src="img/slide-acamps.jpg" alt="Three friends smiling on a sunny field at Acamps, with groups playing behind them" loading="lazy"></picture></div>
  </div><div class="tags"><span>Encounter God</span><span>Find community</span><span>Build it together</span></div><div class="dots" id="dots"></div></div>
  <div class="next" id="next"></div>
  <div class="wrap block"><h2>What brings you here?</h2><div class="asks" id="asks"></div><ul class="rows" id="askrows"></ul></div>
@@ -372,17 +378,21 @@ function route(first){
 }
 const draw=()=>{drawNext();drawAsk();drawCards();drawWeek();$('acampsbox').hidden=nyNow().d>E.acamps.to};
 draw();route(true);addEventListener('hashchange',route);
-// Cover photos: move on by themselves until someone takes over, and only while the home page shows
-{const s=$('slides'),n=s.children.length,d=$('dots'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=!calm,hold=false;
- const at=()=>Math.round(s.scrollLeft/(s.clientWidth||1)),go=i=>s.scrollTo({left:(i%n)*s.clientWidth,behavior:calm?'auto':'smooth'});
- d.innerHTML=[...s.children].map((_,i)=>`<button aria-label="Photo ${i+1} of ${n}"><i></i></button>`).join('')+'<button id="slidego"></button>';
- const b=$('slidego'),show=()=>{const k=at();[...d.children].slice(0,n).forEach((x,i)=>i===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));b.setAttribute('aria-label',on?'Pause the photos':'Play the photos');b.innerHTML=on?'<svg viewBox="0 0 14 14"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg>':'<svg viewBox="0 0 14 14"><path d="M3 1l9 6-9 6z"/></svg>'};
- const stop=()=>{on=false;show()};
- d.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x===b){on=!on;show();if(on)go(at()+1)}else{stop();go([...d.children].indexOf(x))}});
- s.addEventListener('scroll',show,{passive:true});s.addEventListener('touchstart',stop,{passive:true});s.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});s.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))stop()});
- s.addEventListener('mouseenter',()=>hold=true);s.addEventListener('mouseleave',()=>hold=false);
- addEventListener('resize',()=>{s.scrollTo({left:at()*s.clientWidth,behavior:'auto'})});
- show();setInterval(()=>{if(on&&!hold&&!document.hidden&&s.clientWidth)go(at()+1)},5000)}
+// Cover photos: a new one every 3 seconds, until someone presses pause
+{const s=$('slides'),d=$('dots'),n=s.children.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=!calm,t;
+ // A copy of the first photo at the end lets the last one slide on to the first
+ const copy1=s.children[0].cloneNode(true);copy1.setAttribute('aria-hidden','true');s.append(copy1);
+ d.innerHTML=Array.from({length:n},(_,i)=>`<button aria-label="Photo ${i+1} of ${n}"><i></i></button>`).join('')+'<button id="slidego"></button>';
+ const b=$('slidego'),at=()=>Math.round(s.scrollLeft/(s.clientWidth||1)),go=i=>s.scrollTo({left:i*s.clientWidth,behavior:calm?'auto':'smooth'});
+ const tick=()=>{clearTimeout(t);if(on)t=setTimeout(()=>{if(!document.hidden&&s.clientWidth)go(at()+1);tick()},3000)};
+ const play=()=>{b.setAttribute('aria-label',on?'Pause the photos':'Play the photos');b.innerHTML=on?'<svg viewBox="0 0 14 14"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg>':'<svg viewBox="0 0 14 14"><path d="M3 1l9 6-9 6z"/></svg>'};
+ let was=-1;const show=()=>{if(!s.clientWidth)return;if(s.scrollLeft>=n*s.clientWidth-1)s.scrollTo({left:0,behavior:'instant'});
+  const k=at()%n;if(k===was)return;was=k;[...d.children].slice(0,n).forEach((x,i)=>i===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+  s.children[k+1].querySelector('img').loading='eager'};
+ d.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x===b){on=!on;play();if(on)go(at()+1)}else go([...d.children].indexOf(x));tick()});
+ s.addEventListener('scroll',show,{passive:true});s.addEventListener('touchstart',()=>clearTimeout(t),{passive:true});for(const e of ['touchend','touchcancel','wheel','keydown'])s.addEventListener(e,tick,{passive:true});
+ let w=s.clientWidth;addEventListener('resize',()=>{if(s.clientWidth===w)return;w=s.clientWidth;if(was>=0)s.scrollTo({left:was*w,behavior:'instant'})});
+ play();show();if(was<0)d.children[0].setAttribute('aria-current','true');tick()}
 // Keep "on now" and "today" right if the app stays open
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});setInterval(()=>{if(!document.hidden)drawNext()},60000);
 }
