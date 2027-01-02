@@ -112,7 +112,7 @@ details[open] summary:after{transform:rotate(225deg)}
 .band img{border-radius:4px;width:100%;aspect-ratio:3/2;object-fit:cover}.band p+p{margin-top:12px}.band h2{margin-bottom:10px}
 
 /* visit */
-.visit img{width:100%;height:clamp(220px,42vw,400px);object-fit:cover;object-position:50% 70%}
+.visit img{width:100%;height:clamp(300px,39vw,600px);object-fit:cover;object-position:50% 63%}
 .neon{background:var(--neon);color:var(--black)}.neon .wrap{padding-block:26px 28px;display:grid;gap:16px}.neon p{font-size:18px}
 .links{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .links a{display:block;background:var(--card);border-radius:6px;padding:16px;text-decoration:none}.links a:hover{background:light-dark(#faf7ee,#352825)}
@@ -212,7 +212,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 </section>
 
 <section id="p-visit" class="visit">
- <img src="img/church.jpg" alt="The brick front of San Damiano Mission with its blue sign">
+ <picture><source media="(max-width:599px)" srcset="img/visit-phone.jpg"><img src="img/visit.jpg" alt="The brick front and bell tower of San Damiano Mission, with its blue sign"></picture>
  <div class="neon"><div class="wrap"><div><h1>Visit us</h1><p>San Damiano Mission<br>85 North 15th Street, Brooklyn, NY 11222</p></div><div class="btns"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=San+Damiano+Mission+85+North+15th+Street+Brooklyn+NY+11222">Get directions</a><button class="btn line" id="copyaddr">Copy address</button></div></div></div>
  <div class="wrap block"><h2>Find Shalom in Brooklyn</h2><div class="find">
   <div class="map"><p class="soft">If the map doesn't show here, tap Get directions.</p><iframe src="https://www.google.com/maps?q=San+Damiano+Mission,+85+North+15th+Street,+Brooklyn,+NY+11222&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing San Damiano Mission at 85 North 15th Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
