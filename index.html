@@ -70,6 +70,7 @@ main>section{display:none}main>section.on{display:block}
 .way button,.way a{display:flex;align-items:center;width:100%;min-height:44px;padding:6px 14px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}.way li+li{border-top:1px solid var(--line)}.way li>*:hover{background:light-dark(#f5efe1,#352825)}
 .stories{display:grid;gap:12px}.story{border:2px dashed light-dark(#b9aa9c,#6f5a50);border-radius:6px;padding:20px 18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:center}
 .story .face{grid-row:span 2;width:96px;height:96px;border-radius:99px;border:2px dashed light-dark(#b9aa9c,#6f5a50);display:grid;place-content:center;text-align:center;font-size:13px;line-height:1.25;color:var(--soft)}
+.story.wide{margin-top:12px}
 .story .q{font-size:18px;line-height:1.4;align-self:end}.story .by{align-self:start;color:var(--soft)}
 .block{padding-block:30px}
 .block>h2{margin-bottom:14px}
@@ -148,7 +149,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  nav a{height:68px;font-size:15px}nav a[aria-current]{box-shadow:inset 0 -3px var(--redtext)}nav svg{display:none}
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
- .ways{grid-template-columns:repeat(4,1fr);gap:16px}.stories{grid-template-columns:repeat(3,1fr);gap:16px}.story{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px}.story .face{grid-row:auto;width:120px;height:120px;margin-bottom:8px}.about{padding-block:64px 44px}
+ .ways{grid-template-columns:repeat(4,1fr);gap:16px}.stories{grid-template-columns:repeat(2,1fr);gap:16px}.story{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px}.story .face{grid-row:auto;width:120px;height:120px;margin-bottom:8px}.story.wide{grid-template-columns:120px minmax(0,1fr);justify-items:start;text-align:left;gap:6px 24px;padding:24px 28px}.story.wide .face{grid-row:span 2;margin:0}.about{padding-block:64px 44px}
  .pgroups{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pgroups>img{object-position:67% 50%}.pgtext{padding:28px}
  .acamps{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}.acamps img{height:100%}.acamps>span{padding:24px 28px}
  .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}.cowork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.cwpics{order:2}.cwtext{padding:28px;align-content:center;gap:20px}
@@ -197,9 +198,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  <div class="wrap block" id="stories"><h2>Stories</h2><div class="stories">
   <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
   <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
-  <div class="story"><div class="face">Photo<br>goes here</div><p class="q">Their quote goes here, one or two lines in their own words.</p><p class="by">First name</p></div>
  </div></div>
- <div class="wrap block" id="acampsbox"><div class="acamps"><img src="img/acamps.jpg" alt="Acamps Winter Retreat flyer, February 4 to 7, 2027" loading="lazy"><span><b>Acamps Winter 2027</b><span>February 4 to 7 in the Poconos. Prayer, snow and new friends for college students and young professionals.</span><span class="btns"><a class="btn" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up</a><a class="btn line" href="/acamps">See what it's about</a></span></span></div></div>
+ <div class="wrap block" id="acampsbox"><div class="acamps"><img src="img/acamps.jpg" alt="Acamps Winter Retreat flyer, February 4 to 7, 2027" loading="lazy"><span><b>Acamps Winter 2027</b><span>February 4 to 7 in the Poconos. Prayer, snow and new friends for college students and young professionals.</span><span class="btns"><a class="btn" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up</a><a class="btn line" href="/acamps">See what it's about</a></span></span></div><div class="story wide"><div class="face">Photo<br>goes here</div><p class="q">A story from Acamps goes here, one or two lines in their own words.</p><p class="by">First name</p></div></div>
  <div class="redband" style="margin-top:24px"><div class="wrap"><div><h2>Stay in touch</h2><p>Join our group chat, and see what's happening on Instagram.</p></div><div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the WhatsApp group</a><a class="btn line" href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a></div></div></div>
 </section>
 
