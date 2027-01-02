@@ -62,6 +62,8 @@ main>section{display:none}main>section.on{display:block}
 /* Who we are, ways to join, stories */
 .about{padding-block:44px 30px;text-align:center;display:grid;gap:14px;justify-items:center}.about h1{font-size:clamp(34px,8vw,48px)}.about p{font-size:clamp(18px,2vw,21px);max-width:36em;text-wrap:pretty}
 .more{font-weight:700;color:var(--redtext);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.pgroups{display:grid;background:var(--card);border-radius:6px;overflow:hidden}.pgroups>img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}.pgtext{padding:22px 16px 24px;display:grid;gap:16px;align-content:center}.pgtext h2+p{margin-top:6px}
+.pgtext li{padding-block:12px;border-top:1px solid var(--line)}.pgtext li b{display:block;font:400 24px/1.15 Anton,Impact,"Arial Narrow",sans-serif}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .way{background:var(--card);border-radius:6px;overflow:hidden}.way img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .way h3{padding:12px 14px 6px;font:400 28px/1.1 Anton,Impact,"Arial Narrow",sans-serif}
@@ -147,6 +149,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
  .ways{grid-template-columns:repeat(4,1fr);gap:16px}.stories{grid-template-columns:repeat(3,1fr);gap:16px}.story{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px}.story .face{grid-row:auto;width:120px;height:120px;margin-bottom:8px}.about{padding-block:64px 44px}
+ .pgroups{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pgtext{padding:28px}
  .acamps{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}.acamps img{height:100%}.acamps>span{padding:24px 28px}
  .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}.cowork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.cwpics{order:2}.cwtext{padding:28px;align-content:center;gap:20px}
  .redband .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -182,6 +185,10 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  </div><div class="tags"><span>Encounter God</span><span>Find community</span><span>Build it together</span><svg class="bridge" viewBox="0 4 200 84" aria-hidden="true"><path d="M4 82H196M76 10H124M80 10V82M120 10V82M86 82V44q0-8 5.5-13q5.5 5 5.5 13V82M103 82V44q0-8 5.5-13q5.5 5 5.5 13V82M80 16Q58 70 10 82M68 39.3V82M54 57.1V82M40 68.8V82M120 16Q142 70 190 82M132 39.3V82M146 57.1V82M160 68.8V82"/></svg><a class="btn" href="#new">Plan your first visit</a></div><div class="dots" id="dots"></div></div>
  <div class="wrap about"><h1>Who we are</h1><p>Shalom is an international Catholic community that began in Brazil in 1982. Our mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus. Here in Brooklyn, that looks like prayer groups, Mass, retreats, sports and outreach to people in need.</p><a class="more" href="#new" data-to="shalom">What is Shalom?</a></div>
  <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a></div></div>
+ <div class="wrap block" id="prayergroups"><div class="pgroups"><img src="img/group.jpg" alt="A big, smiling prayer group together in the church at San Damiano Mission" loading="lazy"><div class="pgtext"><div><h2>Prayer groups</h2><p>Every week we pray together, listen to God's Word and get to know each other. Come as you are. You don't need any experience.</p></div>
+  <ul><li><b>Thursdays, 7:30 PM</b>After the 6:15 PM Mass</li><li><b>Saturdays, 5:15 PM</b>After the 4 PM Mass, with a hangout at 7:30 PM</li><li><b>Online, Thursdays, 8 PM</b>On Zoom, if you can't come in person. Ask for the link in the group chat.</li></ul>
+  <p class="soft">In person at 85 North 15th Street, Brooklyn</p>
+  <div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the group chat</a><button class="btn line" data-open="prayer">See details</button></div></div></div></div>
  <div class="wrap block"><h2>Ways to join</h2><div class="ways" id="ways"></div>
   <div class="cowork"><div class="cwpics"><img src="img/sh82-coffee.jpg" alt="Three friends smiling at the wooden coffee stand, with coffee in hand" loading="lazy"><img src="img/sh82-counter.jpg" alt="Croissants and a lattice pie on the counter" loading="lazy"></div><div class="cwtext"><div><h2>SH 82 coworking space</h2><p>Bring your work or your studies and settle in for the afternoon. Get things done, and get to know the community while you're here.</p></div>
   <p class="hours"><b>2:30 to 6 PM</b>Tuesday to Friday<br><span class="soft" style="font-size:16px">85 North 15th Street, Brooklyn</span></p>
@@ -262,15 +269,15 @@ const WA='https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe',WAS='https://chat.wh
 const A={
  mass:{n:'Mass',k:'Mass',img:'mass',place:SDM,d:[[0,'12:15'],[4,'18:15'],[5,'18:15'],[6,'16:00']],s:{0:'Brunch together afterwards',6:"Counts as Sunday's Mass"},
   w:"The main Catholic gathering: songs, readings from the Bible, a short talk and Communion. Come as you are and sit wherever you like. If you aren't Catholic, you're welcome to stay in your seat during Communion. On Sundays everyone shares brunch afterwards."},
- prayer:{n:'Prayer group',k:'Prayer',img:'group',place:SDM,d:[[4,'19:30'],[6,'17:15']],s:{4:'After the 6:15 PM Mass',6:'After the 4 PM Mass'},cta:['Join the group chat',WA],
+ prayer:{n:'Prayer group',k:'Prayer',img:'group',place:SDM,d:[[4,'19:30'],[6,'17:15']],s:{4:'After the 6:15 PM Mass',6:'After the 4 PM Mass'},off:['2027-01-02'],cta:['Join the group chat',WA],
   w:"A weekly evening to pray together and grow in faith with other people. It's a good way to get to know the community, and you don't need any experience."},
  adoration:{n:'Adoration',k:'Prayer',img:'adoration',place:SDM,d:[[4,'18:45','19:30'],[5,'09:00','18:00'],[0,'13:30','17:00']],s:{},
   w:"Quiet time in the church in front of the Eucharist, the consecrated bread that Catholics believe is Jesus himself. Sit, think, pray or just rest, and stay for as long as you like."},
  confession:{n:'Confession',k:'Confession',img:'church',place:SDM,d:[[4,'18:45','19:30'],[5,'17:00','18:00'],[6,'17:00','18:00'],[0,'11:00','12:00']],s:{},
   w:"A private talk with a priest. You tell God what you're sorry for, and the priest gives you God's forgiveness. If it has been years, say so at the start and he'll help you through it."},
  volleyball:{n:'Volleyball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[2,'19:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
- soccer:{n:'Soccer',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'15:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
- basketball:{n:'Basketball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'17:30']],s:{},cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
+ soccer:{n:'Soccer',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'15:30']],s:{},off:['2027-01-03'],cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
+ basketball:{n:'Basketball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'17:30']],s:{},off:['2027-01-03'],cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
  bible:{n:'Bible Club',k:'Prayer',place:SDM,when:'One Sunday a month, 10:30 to 11:45 AM',cta:['Ask for the next date',WA],w:"Reading a part of the Bible together and talking about what it says. It finishes just before the 12:15 PM Mass, so you can stay for that too."},
  ocia:{n:'Becoming Catholic (OCIA)',k:'Prayer',img:'ocia',place:'Online',when:'Tuesday evenings. The next preparation starts in August 2027.',cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1,w:"OCIA is the path for adults who want to become Catholic. The letters stand for Order of Christian Initiation of Adults."},
  // off: dates it isn't listed on the week page
