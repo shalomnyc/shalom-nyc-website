@@ -114,6 +114,29 @@ main>section{display:none}main>section.on{display:block}
 .card .date{position:absolute;left:12px;bottom:-14px;background:var(--neon);color:var(--black);font:400 19px/1 Anton,Impact,sans-serif;padding:8px 10px;transform:rotate(-2deg);text-transform:uppercase}
 .card .in{padding:26px 16px 18px;display:grid;gap:6px}.card h3{font-size:20px}
 
+/* calendar */
+:root{--cMass:light-dark(#ac3232,#ff8d7e);--cPrayer:light-dark(#6a4fb0,#b9a3f5);--cSocial:light-dark(#b86a00,#ffb64d);--cTrips:light-dark(#137f8c,#5fd0dc);--cServe:light-dark(#3b7d33,#8fd585)}
+.c-Mass{--c:var(--cMass)}.c-Prayer{--c:var(--cPrayer)}.c-Social{--c:var(--cSocial)}.c-Trips{--c:var(--cTrips)}.c-Serve{--c:var(--cServe)}i[class^=c-]{display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--c)}
+.row b i{margin-right:8px;vertical-align:.08em}.chip i{margin-right:7px}.chip[aria-pressed=true] i{background:#fff}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--red);color:#fff;border-radius:6px 6px 0 0;padding:6px}
+.calbar button{width:48px;height:48px;display:grid;place-items:center;border-radius:4px}.calbar button:hover{background:#0003}.calbar button:disabled{opacity:.35;cursor:default}.calbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.calbar :focus-visible{outline-color:#fff}
+.calbar select{flex:0 1 auto;font:400 27px/1.2 Anton,Impact,"Arial Narrow",sans-serif;color:#fff;background:var(--red);border:0;min-height:48px;padding:0 6px;text-align:center;text-align-last:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;overflow:hidden;touch-action:pan-y;margin-bottom:16px}
+.grid>*{background:var(--bg);min-height:56px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:5px}.grid .wd{min-height:0;padding-block:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.grid .has{background:var(--card)}.grid .has:hover{background:light-dark(#f5efe1,#352825)}.grid :focus-visible{outline-offset:-3px}
+.grid b{font-weight:500;min-width:28px;height:28px;line-height:28px;border-radius:28px;text-align:center}.grid .has b{font-weight:700}.grid .gone b{color:var(--soft)}.grid .now1 b{background:var(--neon);color:var(--black);font-weight:700}
+.ds{display:flex;gap:3px}.ds i{width:7px;height:7px}.ps{display:none}
+.tbc{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}
+@media(min-width:900px){.grid>*:not(.wd){min-height:112px;padding:6px;align-items:stretch}.grid b{align-self:flex-start}.ds{display:none}.ps{display:grid;gap:3px}.ps span{font-size:13px;line-height:1.25;font-weight:600;padding:2px 4px 2px 7px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ps small{font-size:12.5px;color:var(--soft);padding-left:4px}}
+/* find your place */
+.join{background:var(--card);border-radius:6px;overflow:hidden}.jointext{background:var(--neon);color:var(--black);padding:22px 18px}.jointext h2{font-size:clamp(32px,4vw,46px);margin-bottom:8px}.jointext p{font-size:18px}
+.join form{padding:20px 18px 24px;display:grid;gap:18px}.join form>label:not(.tick),.two label{display:block}.two{display:grid;gap:18px}.join label .soft,legend .soft{font-weight:500}
+.join input:not([type=checkbox]){display:block;width:100%;height:50px;margin-top:6px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#8f837b,#8a776e);border-radius:6px;padding:0 14px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;padding:0;margin-bottom:10px}.picks{display:flex;flex-wrap:wrap;gap:8px}.picks label{position:relative}.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:99px;font-weight:600;font-size:16px;background:var(--bg);box-shadow:inset 0 0 0 1.5px light-dark(#8f837b,#8a776e)}.picks input:checked+span{background:var(--red);color:#fff;box-shadow:none}.picks input:checked+span:before{content:"✓";margin-right:7px}.picks input:focus-visible+span{outline:3px solid light-dark(#1d1717,#edfc00);outline-offset:2px}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.tick input{width:24px;height:24px;margin:0;accent-color:var(--red);flex:none}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.jointext{padding:34px 30px}.join form{padding:30px}}
+
 /* new */
 .words details{background:var(--card);border-bottom:1px solid var(--line)}
 .words details:first-child{border-radius:6px 6px 0 0}.words details:last-child{border-radius:0 0 6px 6px;border:0}
@@ -179,8 +202,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 <header><div class="wrap"><img src="img/logo.png" alt="" width="36" height="36"><b>Shalom Catholic Community NYC</b></div>
 <nav aria-label="Main">
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-<a href="#week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Week</a>
-<a href="#events"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.8 6.4.6-4.8 4.2 1.4 6.2L12 16.6l-5.6 3.2 1.4-6.2L3 9.4l6.4-.6z"/></svg>Events</a>
+<a href="#week"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Week</a>
+<a href="#events"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</a>
 <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>About</a>
 <a href="#new"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 4-6.5 8-6.5s7.4 2.100 8 6.500"/></svg>I'm new</a>
 <a href="#visit"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.300 7-11.500A7 7 0 005 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Visit</a>
@@ -201,7 +224,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  </div><div class="tags"><span>Encounter God</span><span>Find community</span><span>Build it together</span><svg class="bridge" viewBox="0 4 200 84" aria-hidden="true"><path d="M4 82H196M76 10H124M80 10V82M120 10V82M86 82V44q0-8 5.5-13q5.5 5 5.5 13V82M103 82V44q0-8 5.5-13q5.5 5 5.5 13V82M80 16Q58 70 10 82M68 39.3V82M54 57.1V82M40 68.8V82M120 16Q142 70 190 82M132 39.3V82M146 57.1V82M160 68.8V82"/></svg><a class="btn" href="#new">Plan your first visit</a></div><div class="dots" id="dots"></div></div>
  <div class="wrap about"><h1>Who we are</h1><p>The Shalom Catholic Community is an international community that began in Brazil in 1982. Our mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus. Here in Brooklyn, that looks like prayer groups, Mass, retreats, sports and outreach to people in need.</p><a class="more" href="#about" data-to="shalom">What is Shalom?</a></div>
  <div class="bishop"><figure class="wrap"><img src="img/bishop-massa.jpg" alt="Bishop James Massa smiling in his portrait" width="720" height="898" loading="lazy"><blockquote><p class="big">Shalom is an <span>oasis.</span><br>A place to find “peace.”</p><p>“May this community of disciples, in the heart of New York, continue to grow and be the channel of the Lord’s peace for our young adults and other neighbors in Brooklyn and Queens.”</p></blockquote><figcaption><b>Bishop James Massa</b>Auxiliary Bishop of Brooklyn</figcaption></figure></div>
- <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a></div></div>
+ <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a><a class="btn line" href="#events">See the 2027 calendar</a></div></div>
  <div class="wrap block" id="prayergroups"><div class="pgroups"><img src="img/prayer-flyer.jpg" alt="Prayer Groups flyer for college students and young professionals: Saturdays at 5:15 PM, followed by a social" width="1000" height="1250" loading="lazy"><div class="pgtext"><div><h2>Prayer groups</h2><p>Every week we pray together, listen to God's Word and get to know each other. Come as you are. You don't need any experience.</p></div>
   <ul><li><b>Thursdays, 7:30 PM</b>After the 6:15 PM Mass</li><li><b>Saturdays, 5:15 PM</b>After the 4 PM Mass, with a hangout at 7:30 PM</li><li><b>Online, Thursdays, 8 PM</b>On Zoom, if you can't come in person. Ask for the link in the group chat.</li></ul>
   <p class="soft">In person at 21 Nassau Avenue, Brooklyn. It's part of the same place as the church at 85 North 15th Street.</p>
@@ -217,6 +240,15 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
   <div class="story told"><img class="face" src="img/story-jacob.jpg" alt="Jacob Checo smiling in front of a snowy tree" loading="lazy"><p class="q">“God is present in everything that we do, from a prayer, to a song, to a dance, to humming a melody, to sitting in silent adoration.”</p><p class="by">Jacob Checo</p></div>
  </div></div>
  <div class="wrap block" id="acampsbox"><div class="acamps"><img src="img/acamps.jpg" alt="Acamps Winter Retreat flyer, February 4 to 7, 2027" loading="lazy"><span><b>Acamps Winter 2027</b><span>February 4 to 7 in the Poconos. Prayer, snow and new friends for college students and young professionals.</span><span class="btns"><a class="btn" href="https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd">Sign up</a><a class="btn line" href="/acamps">See what it's about</a></span></span></div><div class="story told wide"><img class="face" src="img/story-mauricio.jpg" alt="Mauricio Macias smiling in the sun" loading="lazy"><p class="q">“Acamps was a life-changing experience for me. I felt a profound connection with young people full of joy and the Holy Spirit.”</p><p class="by">Mauricio Macias</p></div></div>
+ <!-- Find your place. The fields have no names and nothing is sent or kept. See the script before connecting it -->
+ <div class="wrap block" id="join" hidden><div class="join"><div class="jointext"><h2>Find your place</h2><p>New here, or ready for more? Tell us what you'd like to try, and we'll help you take the first step.</p></div>
+  <form id="joinform"><p class="note" style="margin:0"><b>Preview:</b> this form doesn't send or save anything yet.</p>
+   <div class="two"><label>Name<input type="text" autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label></div>
+   <label>Phone <span class="soft">(optional)</span><input type="tel" autocomplete="tel"></label>
+   <fieldset><legend>What would you like to try? <span class="soft">Pick as many as you like.</span></legend><div class="picks"><label><input type="checkbox"><span>Prayer groups</span></label><label><input type="checkbox"><span>Sports</span></label><label><input type="checkbox"><span>Retreats</span></label><label><input type="checkbox"><span>Serving people in need</span></label><label><input type="checkbox"><span>Coworking</span></label><label><input type="checkbox"><span>Sunday Mass and brunch</span></label><label><input type="checkbox"><span>Sunday Bible Club (once a month)</span></label><label><input type="checkbox"><span>Becoming Catholic</span></label></div></fieldset>
+   <label class="tick"><input type="checkbox"><span>Send me the Shalom newsletter</span></label>
+   <div><button class="btn" type="submit">Count me in</button></div>
+   <p class="note" id="joined" tabindex="-1" role="status" style="margin:0" hidden>This is a preview, so nothing was sent or saved. When the form is connected, people will see a thank you here.</p></form></div></div>
  <div class="redband" style="margin-top:24px"><div class="wrap"><div><h2>Stay in touch</h2><p>Join our group chat, and see what's happening on Instagram.</p></div><div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the WhatsApp group</a><a class="btn line" href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a></div></div></div>
 </section>
 
@@ -230,8 +262,13 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 </div></section>
 
 <section id="p-events"><div class="wrap">
- <div class="top"><h1>Events</h1><p class="soft">Tap an event for the times, the place and how to sign up.</p></div>
- <div class="cards" id="cards"></div><p class="soft" style="padding-block:24px 32px">New dates go up on Instagram first, <a href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a>.</p>
+ <div class="top"><h1>2027 calendar</h1><p class="soft">Go month by month, and tap a marked day to see what's on.</p></div>
+ <div class="calbar"><button id="mprev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><select id="mon" aria-label="Month"></select><button id="mnext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="grid" id="grid"></div>
+ <div class="asks" id="cats" role="group" aria-label="Kind of event"></div>
+ <div class="dayhead"><h2 id="mtitle" aria-live="polite"></h2></div><ul class="rows" id="mlist"></ul>
+ <p class="soft" style="padding-top:14px">Mass, prayer groups and sports happen every week. <a href="#week">See this week</a>.</p>
+ <div class="block" id="signups" style="padding-bottom:0"><h2>Sign up now</h2><div class="cards" id="cards"></div></div><p class="soft" style="padding-block:24px 32px">Dates can change. New ones go up on Instagram first, <a href="https://www.instagram.com/shalomnewyork/">@shalomnewyork</a>.</p>
 </div></section>
 
 <section id="p-about"><div class="wrap">
@@ -302,23 +339,96 @@ const A={
  soccer:{n:'Soccer',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'15:30']],s:{},off:['2027-01-03'],cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
  basketball:{n:'Basketball',k:'Sports',img:'sports',fimg:'sports-flyer',flyer:FLY,place:GYM,d:[[0,'17:30']],s:{},off:['2027-01-03'],cta:['Join the sports chat',WAS],w:"Play, make friends and look after your body, which we see as a gift from God. In summer the games move to McCarren Park."},
  bible:{n:'Bible Club',k:'Prayer',place:SDM,when:'One Sunday a month, 10:30 to 11:45 AM',cta:['Ask for the next date',WA],w:"Reading a part of the Bible together and talking about what it says. It finishes just before the 12:15 PM Mass, so you can stay for that too."},
- ocia:{n:'Becoming Catholic (OCIA)',k:'Prayer',img:'ocia',place:'Online',when:'Tuesday evenings. The next preparation starts in August 2027.',cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1,w:"OCIA is the path for adults who want to become Catholic. The letters stand for Order of Christian Initiation of Adults."},
+ ocia:{n:'Becoming Catholic (OCIA)',k:'Prayer',img:'ocia',place:'Online',when:'Tuesday evenings. The next preparation starts in the summer of 2027.',cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1,w:"OCIA is the path for adults who want to become Catholic. The letters stand for Order of Christian Initiation of Adults."},
  // off: dates it isn't listed on the week page
  cowork:{n:'SH 82 coworking space',k:'Coworking',place:'SH 82 Space, '+SDM,d:[2,3,4,5].map(x=>[x,'14:30','18:00']),s:{},off:['2027-01-01'],cta:['See it on Instagram','https://www.instagram.com/sh82_newyork/'],w:"Bring your work or your studies and settle in for the afternoon. It's also a good way to get to know the community."},
  hikes:{n:'Hikes',k:'Sports',place:'Outside the city',when:'At least three times a year',cta:['Join the sports chat',WAS],w:"Group hikes with the SH 82 Sports team. Dates are shared in the sports chat."},
- running:{n:'Running club',k:'Sports',place:'Brooklyn',when:'Starts in February 2027',cta:['Join the sports chat',WAS],w:"A new club from the SH 82 Sports team. Details are shared in the sports chat."}
+ running:{n:'Running club',k:'Sports',place:'Brooklyn',when:'Starts in 2027, date to be confirmed',cta:['Join the sports chat',WAS],w:"A new club from the SH 82 Sports team. Details are shared in the sports chat."}
 };
 // Dated events. steps: day, start, end, what, kind, 1 = show on the event only (not in the week or the calendar link)
 const E={
- christmaseve:{n:'Christmas Eve Mass',from:'2026-12-24',img:'mass',place:SDM,closed:1,line:'Carols at 10:30 PM, Mass at 11 PM',w:"Christmas starts here. Come early to sing carols, then stay for the Mass that celebrates the birth of Jesus.",steps:[['2026-12-24','22:30','','Christmas carols','Mass'],['2026-12-24','23:00','','Christmas Eve Mass','Mass']]},
- christmas:{n:'Christmas Day Mass',from:'2026-12-25',img:'church',place:SDM,closed:1,line:'Mass at 12:15 PM',w:"Mass on Christmas Day, for anyone who'd like to celebrate with us.",steps:[['2026-12-25','12:15','','Christmas Day Mass','Mass']]},
- newyear:{n:"New Year's Eve",from:'2026-12-31',img:'group',place:SDM,closed:1,line:"Mass, a party and a midnight blessing",w:"Come for all of it or only the part you like. The evening opens with Mass in honor of Mary, the Mother of God. A party at the SH 82 Space follows, and then quiet prayer until a midnight blessing welcomes 2027.",steps:[['2026-12-31','19:30','','Mass for Mary, Mother of God','Mass'],['2026-12-31','20:30','',"New Year's of Peace party, SH 82 Space",'Social'],['2026-12-31','23:00','','Adoration and midnight blessing','Prayer']]},
- volley:{n:'Volleyball tournament',from:'2027-01-09',img:'volleyball-flyer',pos:'50% 42%',flyer:'Volleyball tournament flyer: Saturday, January 9, games start at 10:30 AM at 862 Manhattan Ave, Brooklyn. Holy Mass at 4 PM and Holy Hour, Jesus has won my game, at 5:15 PM.',place:'862 Manhattan Ave, Brooklyn',line:'Saturday, games start at 10:30 AM',cta:['Sign up to play','https://docs.google.com/forms/d/e/1FAIpQLSdpaAwHVMMYXSlYxdtNcYzbew3ngKtCFbvOXnHqb7Yz_z7Q_A/viewform'],w:"Join us for our 3rd volleyball tournament! Everyone is welcome, whatever your skill level.</p><p>Get ahead of your opponents and start forming your team now. It's co-ed, with six players on the court and at least one woman at all times. No team? Don't worry! Sign up as a free agent and we'll find you one.</p><p>All the information is in the form, so please read it when you sign up. Invite anyone who might be interested, and let's have a great day of friendly competition!</p><p>Can't make the games? Join us at 85 North 15th Street for Mass, Holy Hour and a hangout.",steps:[['2027-01-09','10:30','','Games start at 862 Manhattan Ave','Sports'],['2027-01-09','16:00','','Mass at 85 North 15th Street','Mass',1],['2027-01-09','17:15','','Holy Hour, "Jesus has won my game", then a hangout','Prayer',1]]},
- outreachjan:{n:'Friends in Need outreach',from:'2027-01-17',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Sunday morning, 8:30 to 11:30 AM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"Once a month we bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-01-17','08:30','11:30','Friends in Need outreach','Social']]},
- acamps:{n:'Acamps Winter 2027',from:'2027-02-04',to:'2027-02-07',img:'acamps',place:'Pocono Environmental Education Center, 538 Emery Road, Dingmans Ferry, PA 18328',line:'A winter weekend away for college students and young professionals',cta:['Sign up for Acamps','https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd'],cta2:['See the full Acamps page','/acamps'],cost:"$290, the standard fee on the sign-up page",w:"A young adult festival and retreat with prayer and talks in the morning, snow and games in the afternoon, and music in the evening. Anyone under 18 needs to come with a parent or legal guardian."},
- korean:{n:'Korean language classes',from:'2027-01-01',to:'2027-06-30',label:'Jan to Jun',img:'korean',when:'Saturdays, 1 to 3 PM, January to June 2027',place:'SH 82 Space, '+SDM,line:'Saturdays, 1 to 3 PM',cta:['Pre-register','https://forms.gle/rKHCKD5XnpQELP6m6'],cost:'$100 a month. If you enroll, you commit to all six months.',w:"46 hours of lessons with professional teachers from Language Trainers, and a certificate at the end. Places are limited. The form shows your interest and doesn't hold a place."},
- outreachmar:{n:'Friends in Need outreach',from:'2027-03-13',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Saturday afternoon, from 2 PM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"We bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-03-13','14:00','','Friends in Need outreach','Social']]}
+ christmaseve:{c:'Mass',n:'Christmas Eve Mass',from:'2026-12-24',img:'mass',place:SDM,closed:1,line:'Carols at 10:30 PM, Mass at 11 PM',w:"Christmas starts here. Come early to sing carols, then stay for the Mass that celebrates the birth of Jesus.",steps:[['2026-12-24','22:30','','Christmas carols','Mass'],['2026-12-24','23:00','','Christmas Eve Mass','Mass']]},
+ christmas:{c:'Mass',n:'Christmas Day Mass',from:'2026-12-25',img:'church',place:SDM,closed:1,line:'Mass at 12:15 PM',w:"Mass on Christmas Day, for anyone who'd like to celebrate with us.",steps:[['2026-12-25','12:15','','Christmas Day Mass','Mass']]},
+ newyear:{c:'Social',n:"New Year's Eve",from:'2026-12-31',img:'group',place:SDM,closed:1,line:"Mass, a party and a midnight blessing",w:"Come for all of it or only the part you like. The evening opens with Mass in honor of Mary, the Mother of God. A party at the SH 82 Space follows, and then quiet prayer until a midnight blessing welcomes 2027.",steps:[['2026-12-31','19:30','','Mass for Mary, Mother of God','Mass'],['2026-12-31','20:30','',"New Year's of Peace party, SH 82 Space",'Social'],['2026-12-31','23:00','','Adoration and midnight blessing','Prayer']]},
+ volley:{c:'Trips',su:1,n:'Volleyball tournament',from:'2027-01-09',img:'volleyball-flyer',pos:'50% 42%',flyer:'Volleyball tournament flyer: Saturday, January 9, games start at 10:30 AM at 862 Manhattan Ave, Brooklyn. Holy Mass at 4 PM and Holy Hour, Jesus has won my game, at 5:15 PM.',place:'862 Manhattan Ave, Brooklyn',line:'Saturday, games start at 10:30 AM',cta:['Sign up to play','https://docs.google.com/forms/d/e/1FAIpQLSdpaAwHVMMYXSlYxdtNcYzbew3ngKtCFbvOXnHqb7Yz_z7Q_A/viewform'],w:"Join us for our 3rd volleyball tournament! Everyone is welcome, whatever your skill level.</p><p>Get ahead of your opponents and start forming your team now. It's co-ed, with six players on the court and at least one woman at all times. No team? Don't worry! Sign up as a free agent and we'll find you one.</p><p>All the information is in the form, so please read it when you sign up. Invite anyone who might be interested, and let's have a great day of friendly competition!</p><p>Can't make the games? Join us at 85 North 15th Street for Mass, Holy Hour and a hangout.",steps:[['2027-01-09','10:30','','Games start at 862 Manhattan Ave','Sports'],['2027-01-09','16:00','','Mass at 85 North 15th Street','Mass',1],['2027-01-09','17:15','','Holy Hour, "Jesus has won my game", then a hangout','Prayer',1]]},
+ outreachjan:{c:'Serve',su:1,n:'Friends in Need outreach',from:'2027-01-17',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Sunday morning, 8:30 to 11:30 AM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"Once a month we bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-01-17','08:30','11:30','Friends in Need outreach','Social']]},
+ acamps:{c:'Trips',su:1,n:'Acamps Winter 2027',from:'2027-02-04',to:'2027-02-07',img:'acamps',place:'Pocono Environmental Education Center, 538 Emery Road, Dingmans Ferry, PA 18328',line:'A winter weekend away for college students and young professionals',cta:['Sign up for Acamps','https://giving.myparishsoft.io/App/Form/388566a3-68bf-4cba-89ce-4dd474bcb5cd'],cta2:['See the full Acamps page','/acamps'],cost:"$290, the standard fee on the sign-up page",w:"A young adult festival and retreat with prayer and talks in the morning, snow and games in the afternoon, and music in the evening. Anyone under 18 needs to come with a parent or legal guardian."},
+ korean:{c:'Social',quiet:1,su:1,n:'Korean language classes',from:'2027-01-16',to:'2027-06-30',label:'From Jan 16',img:'korean',when:'Saturdays, 1 to 3 PM, from January 16 to June 2027',place:'SH 82 Space, '+SDM,line:'Saturdays, 1 to 3 PM',cta:['Pre-register','https://forms.gle/rKHCKD5XnpQELP6m6'],cost:'$100 a month. If you enroll, you commit to all six months.',w:"46 hours of lessons with professional teachers from Language Trainers, and a certificate at the end. Places are limited. The form shows your interest and doesn't hold a place."},
+ outreachmar:{c:'Serve',su:1,n:'Friends in Need outreach',from:'2027-03-13',img:'outreach',place:'Ask for the meeting place when you sign up',nomap:1,line:'Saturday afternoon, from 2 PM',cta:['Sign up to volunteer','https://forms.gle/gjqt6wsZ7x3bDP9NA'],cta2:['Donate','https://giving.myparishsoft.io/App/Form/96138aae-b072-4413-b11d-d9b002bdf744'],w:"We bring bagels, coffee, clothing and hygiene items to more than 70 people in need across Brooklyn and Queens.",steps:[['2027-03-13','14:00','','Friends in Need outreach','Social']]}
 };
+// The 2027 year. feast: a Church feast, shown as a note on its day. tbc: not confirmed yet. closed: hide the usual weekly times.
+// Leave out line, place or steps when they aren't known, and the app says they'll be announced.
+const PIC={Mass:'mass',Prayer:'group',Social:'group',Serve:'outreach'},TBA='To be announced';
+const ev=(id,c,from,n,w,o={})=>{E[id]={c,from,n,w,img:PIC[c],cta:['Ask in the group chat',WA],place:c==='Mass'?SDM:TBA,...o};if(E[id].place===TBA)E[id].nomap=1};
+const at=(d,t,n,k='Mass')=>[[d,t,'',n,k]],SUN='Sunday Mass is at 12:15 PM',FRI='Friday Mass is at 6:15 PM';
+for(const d of['01-06','02-03','03-03','04-07','05-05','06-02','07-07','08-04','09-01','10-06','11-03','12-01'])ev('ya'+d,'Mass','2027-'+d,"Young adult Mass at St. Patrick's","A monthly evening for young adults from all over New York, hosted by the Archdiocese. The latest ones began with quiet prayer and confession at 6:30 PM, then Mass at 7:30 PM and a social nearby. Check the times for this one before you go.",{ext:1,img:null,place:"St. Patrick's Cathedral, 5th Avenue, New York, NY",line:'Wednesday evening in Manhattan',tbc:d>'01-31'});
+ev('mary','Mass','2027-01-01','Mary, Mother of God','The first day of the year is a feast of Mary, the mother of Jesus.',{line:'Mass at 6:15 PM',steps:at('2027-01-01','18:15','Mass for Mary, Mother of God')});
+ev('epiphany','Mass','2027-01-03','Epiphany','The Church remembers the wise men who followed a star to find Jesus.',{feast:1,line:SUN});
+for(const[i,d]of['16','23','30'].entries())ev('ny'+i,'Prayer','2027-01-'+d,"New Year's resolution, Saturday "+(i+1)+' of 3','Three Saturday meetings in January to start the new year well.');
+ev('vigiljan','Prayer','2027-01-16','Prayer group vigil','A longer evening of prayer with the prayer groups.');
+ev('presentation','Mass','2027-02-02','Presentation of the Lord','Mary and Joseph bring the baby Jesus to the Temple, 40 days after Christmas.',{line:'Mass, time to be announced'});
+ev('ash','Mass','2027-02-10','Ash Wednesday','Lent begins, the 40 days that lead to Easter. At this Mass the priest marks your forehead with ashes, as a sign of a fresh start with God.',{line:'Mass with ashes at 6:15 PM',big:1,steps:at('2027-02-10','18:15','Mass with ashes')});
+ev('encounter','Social','2027-02-12','New York Encounter',"A weekend of talks, exhibits and music run by the Catholic movement Communion and Liberation. Come and say hello at the Shalom booth.",{to:'2027-02-14',ext:1,place:'Metropolitan Pavilion, 125 W 18th Street, New York, NY',line:'Find us at the Shalom booth in Manhattan',cta:null});
+ev('lent1','Mass','2027-02-14','First Sunday of Lent','The first of the Sundays that lead to Easter.',{feast:1,line:SUN});
+ev('bowl','Social','2027-02-14','Super Bowl party','Watch the game together.',{big:1});
+for(const[i,d]of['02-19','03-19'].entries())ev('hour'+i,'Prayer','2027-'+d,'Young adult Holy Hour','An hour of quiet prayer for young adults, together with the youth and young adult office of the Diocese of Brooklyn.',{img:'adoration'});
+ev('vigilfeb','Prayer','2027-02-20','Prayer vigil and Acamps reunion','The usual Saturday prayer group, then a longer evening of prayer where everyone from Acamps meets again.',{line:'After the Saturday prayer group'});
+ev('hang','Social','2027-02-27','Themed hangout','Stay after the prayer group for an evening together.',{line:'After the Saturday prayer group'});
+ev('patbrunch','Social','2027-03-14',"St. Patrick's brunch","Brunch together a few days before St. Patrick's Day.",{big:1});
+ev('patrick','Mass','2027-03-17',"St. Patrick's Day",'The feast of St. Patrick, the patron saint of the Archdiocese of New York.',{feast:1,line:'Feast day'});
+ev('joseph','Mass','2027-03-19','St. Joseph','The feast of St. Joseph, the husband of Mary and patron of the whole Church.',{feast:1,line:FRI});
+ev('alive','Prayer','2027-03-19','Fully Alive NY','A weekend Life in the Spirit Seminar, with talks and prayer about the Holy Spirit. It is planned especially for college students and people who are becoming Catholic, and it lasts from Friday to Sunday.',{to:'2027-03-21',place:SDM,line:'A weekend about the Holy Spirit',big:1});
+ev('palm','Mass','2027-03-21','Palm Sunday','Holy Week begins. The Church remembers the day Jesus entered Jerusalem and people greeted him with palm branches.',{feast:1,line:SUN});
+ev('triduum','Mass','2027-03-25','Holy Week','From Holy Thursday to Holy Saturday the Church walks with Jesus through the Last Supper, the cross and the tomb. We live these days together as a retreat.',{to:'2027-03-27',closed:1,line:'Thursday to Saturday, times to be announced'});
+ev('easter','Mass','2027-03-28','Easter Sunday','Jesus is risen. This is the biggest feast of the whole year.',{closed:1,line:'Mass, time to be announced',big:1});
+ev('run','Trips','2027-04-02','Running club starts','The first run of the new club from the SH 82 Sports team.',{tbc:1,img:'sports',cta:['Join the sports chat',WAS],big:1});
+ev('mercy','Mass','2027-04-04','Divine Mercy Sunday',"The Sunday after Easter celebrates God's mercy.",{feast:1,line:SUN});
+ev('annun','Mass','2027-04-05','The Annunciation','An angel tells Mary that she will be the mother of Jesus.',{line:'Mass, time to be announced'});
+ev('cyd','Social','2027-04-17','NY Catholic Youth Day','The high school day of the Archdiocese of New York.',{ext:1,line:'For high school students, with the Archdiocese'});
+ev('hike','Trips','2027-04-17','Spring hike','A day outdoors with the SH 82 Sports team.',{img:'sports',cta:['Join the sports chat',WAS],big:1});
+ev('montreal','Trips','2027-04-22','Pilgrimage to Montreal','A trip for young adults to pray and explore Montreal together.',{to:'2027-04-25',line:'Four days for young adults',place:'Montreal, Canada',nomap:1});
+ev('jericho1','Prayer','2027-05-02','Jericho Siege','A week of prayer in the church. The name comes from the Bible story in which the people of Israel prayed around the city of Jericho for seven days.',{to:'2027-05-09',img:'adoration',place:SDM,line:'A week of prayer in the church'});
+ev('ascension','Mass','2027-05-06','Ascension of the Lord','Jesus returns to heaven, 40 days after Easter.',{feast:1,line:'Thursday Mass is at 6:15 PM'});
+ev('pentvigil','Prayer','2027-05-15','Pentecost Vigil',"A long evening of music and prayer that asks the Holy Spirit to come, as he came to Jesus' first friends. It takes the place of the 4 PM Mass that day.",{closed:1,place:SDM,line:'Starts at 8 PM',big:1,steps:at('2027-05-15','20:00','Pentecost Vigil','Prayer')});
+ev('pentecost','Mass','2027-05-16','Pentecost','The Holy Spirit comes to the first Christians. Many call this the birthday of the Church.',{feast:1,line:SUN});
+ev('halleluya','Social','2027-05-29','Halleluya Festival NYC',"Shalom's festival of music, art and faith. It started in Brazil, and this is the New York edition.",{big:1});
+ev('corpus','Mass','2027-05-30','Corpus Christi','A feast for the Eucharist, the Body and Blood of Jesus.',{feast:1,line:SUN});
+ev('heart','Mass','2027-06-04','Sacred Heart of Jesus',"A feast that celebrates Jesus' love for everyone.",{feast:1,line:FRI});
+ev('brazil','Social','2027-06-19','Brazilian party','Shalom began in Brazil, so we know how to do this one.',{big:1});
+ev('summer','Prayer','2027-06-24','Summer retreat',"A few days to rest, pray and get to know the Holy Spirit. The plan is still being made.",{to:'2027-06-27',tbc:1,line:'Four days in June',big:1});
+ev('july4','Social','2027-07-04','4th of July party','Brunch and a barbecue together for Independence Day.',{line:'Brunch and barbecue, time to be announced',big:1});
+ev('bday','Social','2027-07-09',"Shalom's 45th birthday",'The Shalom Community began on this day in 1982.',{line:'The party weekend starts here'});
+ev('80s','Social','2027-07-10',"80s party","A party from the decade when Shalom began.",{big:1});
+ev('bdaymass','Mass','2027-07-11','Anniversary Mass and brunch','A festive Mass and brunch to say thank you for 45 years of Shalom.',{line:'Sunday, time to be announced',big:1,img:'group'});
+ev('sendoff','Mass','2027-07-25','World Youth Day send-off Mass','A Mass to pray for everyone who is leaving for World Youth Day in Korea.',{line:'Sunday, time to be announced'});
+ev('ociastart','Prayer','2027-07-30','Becoming Catholic: classes begin','The first class for adults who want to become Catholic.',{tbc:1,img:'ocia',place:'Online',nomap:1,cta:['Ask about it','mailto:shalomnewyork@comshalom.org'],mail:1});
+ev('wyd','Trips','2027-08-03','World Youth Day in Seoul',"Young people from all over the world meet the Pope for a week, this time in South Korea. Ask in the group chat about going with Shalom.",{to:'2027-08-08',ext:1,line:'A world gathering with the Pope, in South Korea',place:'Seoul, South Korea',nomap:1,big:1,img:'group'});
+ev('intl1','Social','2027-08-14','International party','A party for all the countries we come from. The theme is still to be chosen.',{tbc:1});
+ev('assumption','Mass','2027-08-15','The Assumption of Mary','The Church celebrates that Mary was taken up to heaven.',{feast:1,line:SUN});
+ev('philly','Trips','2027-09-04','Pilgrimage to Philadelphia','A weekend trip to pray and explore Philadelphia together.',{to:'2027-09-05',line:'Labor Day weekend',place:'Philadelphia, PA',nomap:1});
+for(const[i,d]of['09-11','09-18','09-25','10-02'].entries())ev('fill'+i,'Prayer','2027-'+d,'Be Filled, Saturday '+(i+1)+' of 4','A Life in the Spirit Seminar over four Saturdays, with talks and prayer that help you open your life to the Holy Spirit. Come from the first one if you can.',i?{}:{big:1});
+ev('intl2','Social','2027-09-11','International party','A party for all the countries we come from, on the first day of Be Filled. The theme is still to be chosen.',{tbc:1});
+ev('revival1','Prayer','2027-09-17','Revival night','An evening of music and prayer.',{big:1});
+ev('therese','Prayer','2027-10-01','Revival night and Mass for St. Therese','A Mass for St. Therese of Lisieux, a young French nun who loved God in small things, and an evening of music and prayer.',{big:1,line:'Mass and an evening of prayer, times to be announced'});
+ev('francis','Mass','2027-10-04','St. Francis of Assisi','A Mass for the saint who loved the poor and all creation, and then a cookout at Shalom Park.',{line:'Mass and a cookout, times to be announced',big:1});
+ev('gala','Social','2027-10-09','Shalom Gala','A party for seven years of Shalom in New York.',{big:1});
+ev('teresa','Mass','2027-10-15','St. Teresa of Avila','A Mass for the Spanish saint who taught that prayer is friendship with God.',{line:'Mass, time to be announced'});
+ev('jp2','Mass','2027-10-22','St. John Paul II','A Mass for the Pope who started World Youth Day, on the seventh birthday of Shalom in New York.',{line:'Mass, time to be announced'});
+ev('saints','Mass','2027-11-01','All Saints','A feast for everyone in heaven, famous or not.',{line:'Mass, time to be announced'});
+ev('souls','Mass','2027-11-02','All Souls','A Mass to pray for the people we love who have died.',{line:'Mass at 6:15 PM',steps:at('2027-11-02','18:15','Mass for All Souls')});
+ev('friendsg','Serve','2027-11-13','Friendsgiving festival','A Friends in Need festival before Thanksgiving. After Mass, Be Filled looks at love and salvation, and the day ends with quiet prayer.',{big:1});
+ev('poor','Mass','2027-11-14','World Day of the Poor','The Pope asks every parish to keep this Sunday for people in need.',{feast:1,line:SUN});
+ev('fillday','Prayer','2027-11-20','Be Filled retreat day','One day of talks and prayer to ask for the gifts of the Holy Spirit.',{big:1});
+ev('king','Mass','2027-11-21','Christ the King',"The last Sunday of the Church's year celebrates Jesus as king.",{feast:1,line:SUN});
+ev('thanks','Mass','2027-11-25','Thanksgiving Day Mass','Come and say thank you before the turkey.',{closed:1,line:'Mass at 12:15 PM',big:1,steps:at('2027-11-25','12:15','Thanksgiving Day Mass')});
+ev('jericho2','Prayer','2027-11-28','Jericho Siege','A week of prayer in the church as Christmas comes closer.',{to:'2027-12-05',img:'adoration',place:SDM,line:'A week of prayer in the church'});
+ev('giving','Serve','2027-11-30','Giving Tuesday','A day to support the work of Shalom in New York.',{line:'Support Shalom online',place:'Online',nomap:1,cta:['Support Shalom','https://giving.myparishsoft.io/App/Form/a553ac83-08a8-4687-888b-f192de822141'],quiet:1});
+ev('immac','Mass','2027-12-08','Immaculate Conception','A feast of Mary, the patron saint of the United States.',{line:'Mass at 6:15 PM',steps:at('2027-12-08','18:15','Mass for the Immaculate Conception')});
+ev('musical','Social','2027-12-10','Shalom Christmas musical','The Christmas story in music, two evenings in a row.',{to:'2027-12-11',line:'Friday and Saturday, times to be announced',big:1});
+ev('eve27','Mass','2027-12-24','Christmas Eve Mass',E.christmaseve.w,{closed:1,big:1,line:E.christmaseve.line,steps:[['2027-12-24','22:30','','Christmas carols','Mass'],['2027-12-24','23:00','','Christmas Eve Mass','Mass']]});
+ev('day27','Mass','2027-12-25','Christmas Day Mass',E.christmas.w,{closed:1,big:1,img:'church',line:'Mass at 12:15 PM',steps:at('2027-12-25','12:15','Christmas Day Mass')});
+ev('family','Mass','2027-12-26','The Holy Family','A feast for Jesus, Mary and Joseph, and for every family.',{feast:1,line:SUN});
+ev('eve28','Social','2027-12-31',"New Year's Eve","Come for all of it or only the part you like. The evening opens with Mass, then there's a party, and then quiet prayer to welcome 2028.",{closed:1,big:1,place:SDM,line:'Mass, a party and prayer into 2028',steps:[['2027-12-31','19:30','','Mass for Mary, Mother of God','Mass'],['2027-12-31','20:30','',"New Year's party",'Social'],['2027-12-31','23:00','','Adoration','Prayer']]});
 // Ways to join: photo, title, then what it opens (a weekly thing, an event or a link)
 const WAYS=[['way-pray','Pray','A man singing in prayer with his arms raised, in a crowd with their hands up',[['mass','Mass'],['prayer','Prayer group'],['adoration','Adoration'],['confession','Confession']]],
  ['sports-flyer','Play','SH 82 Sports flyer: volleyball on Tuesdays at 7:30 PM, soccer on Sundays at 3:30 PM, basketball on Sundays at 5:30 PM',[['volleyball','Volleyball'],['soccer','Soccer'],['basketball','Basketball'],['e:volley','Tournament, Jan 9']]],
@@ -333,13 +443,14 @@ const long=s=>F(s,{weekday:'long',month:'long',day:'numeric'}),mins=t=>{const[h,
 const tm=t=>{let[h,m]=t.split(':');h=+h;return`${h%12||12}${m==='00'?'':':'+m} ${h<12?'AM':'PM'}`};
 const span=(a,b)=>b?((a<'12')===(b<'12')?tm(a).slice(0,-3):tm(a))+' to '+tm(b):tm(a);
 const rel=(d,n)=>d===n?'Today':d===add(n,1)?'Tomorrow':long(d);
-const last=e=>e.to||e.from;
+const last=e=>e.to||e.from,on=(e,d)=>e.from<=d&&d<=last(e);
+const SOON='Time to be announced',line=e=>e.line||SOON,tag=e=>e.tbc?'<br><span class="tbc">To be confirmed</span>':'';
 
 function onDay(d){
- const out=[],wd=dt(d).getUTCDay(),ev=Object.entries(E),shut=ev.some(([,e])=>e.closed&&e.from===d);
+ const out=[],wd=dt(d).getUTCDay(),ev=Object.entries(E),shut=ev.some(([,e])=>e.closed&&on(e,d));
  if(!shut)for(const[id,a]of Object.entries(A))for(const x of a.d||[])if(x[0]===wd&&!(a.off||[]).includes(d))out.push({id,d,s:x[1],e:x[2]||'',n:a.n,k:a.k,sub:a.s[wd]||(a.k==='Sports'?GYM:SDM)});
- for(const[id,e]of ev){for(const x of e.steps||[])if(x[0]===d&&!x[5])out.push({id:'e:'+id,d,s:x[1],e:x[2],n:id==='volley'?e.n:x[3],k:x[4],sub:e.nomap?e.line:e.place});
-  if(id==='acamps'&&d>=e.from&&d<=e.to)out.push({id:'e:acamps',d,s:'',e:'',n:e.n,k:'Social',sub:'Retreat in Pennsylvania'})}
+ for(const[id,e]of ev){for(const x of e.steps||[])if(x[0]===d&&!x[5])out.push({id:'e:'+id,d,s:x[1],e:x[2],n:id==='volley'?e.n:x[3],k:x[4],sub:e.nomap?line(e):e.place});
+  if(!e.steps&&!e.feast&&!e.quiet&&on(e,d))out.push({id:'e:'+id,d,s:'',e:'',n:e.n,k:e.c==='Mass'||e.c==='Prayer'?e.c:'Social',sub:(id==='acamps'?'Retreat in Pennsylvania':line(e))+tag(e),range:e.to})}
  return out.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
 }
 const over=(o,n)=>o.d<n.d||(o.d===n.d&&o.s&&(o.e?mins(o.e):mins(o.s)+45)<=n.m);
@@ -359,20 +470,47 @@ function drawWays(){
  const n=nyNow();
  $('ways').innerHTML=WAYS.map(([img,t,alt,l])=>`<div class="way"><img src="img/${img}.jpg" alt="${alt}" loading="lazy"><h3>${t}</h3><ul>${l.filter(([i])=>!i.startsWith('e:')||last(E[i.slice(2)])>=n.d).map(([i,x])=>`<li>${i[0]==='#'?`<a href="${i}">${x}</a>`:`<button data-open="${i}">${x}</button>`}</li>`).join('')}</ul></div>`).join('');
 }
-const card=([id,e])=>`<button class="card" data-open="e:${id}"><span class="pic"><img src="img/${e.img}.jpg" alt="" loading="lazy"${e.pos?` style="object-position:${e.pos}"`:''}><span class="date">${e.label||F(e.from,{month:'short',day:'numeric'})+(e.to?' to '+F(e.to,{day:'numeric'}):'')}</span></span><span class="in"><h3>${e.n}</h3><span class="soft">${e.line}</span></span></button>`;
+const card=([id,e])=>`<button class="card" data-open="e:${id}"><span class="pic"><img src="img/${e.img}.jpg" alt="" loading="lazy"${e.pos?` style="object-position:${e.pos}"`:''}><span class="date">${e.label||F(e.from,{month:'short',day:'numeric'})+(e.to?' to '+F(e.to,{day:'numeric'}):'')}</span></span><span class="in"><h3>${e.n}</h3><span class="soft">${line(e)}</span></span></button>`;
 function drawCards(){
- const n=nyNow(),l=Object.entries(E).filter(([,e])=>last(e)>=n.d);
- $('cards').innerHTML=l.map(card).join('')||'<p>Nothing is on the calendar right now. The week still has Mass, prayer groups and sports.</p>';
+ const n=nyNow(),l=Object.entries(E).filter(([,e])=>e.su&&last(e)>=n.d).sort((a,b)=>a[1].from<b[1].from?-1:1);
+ $('cards').innerHTML=l.map(card).join('');$('signups').hidden=!l.length;
 }
+// The year calendar: one month at a time
+const CATS=[['All','Everything'],['Mass','Mass and feasts'],['Prayer','Prayer and retreats'],['Social','Social'],['Trips','Sports and trips'],['Serve','Serve']];
+const MON=Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0')),DOT=e=>`<i class="c-${e.c}"></i>`;
+let mon=MON.find(x=>x===nyNow().d.slice(0,7))||(nyNow().d<'2027'?MON[0]:MON[11]),cat='All';
+// Korean classes are on Saturdays only, and not in Holy Week
+const has=d=>Object.entries(E).filter(([id,e])=>on(e,d)&&(cat==='All'||e.c===cat)&&(id!=='korean'||(dt(d).getUTCDay()===6&&d!=='2027-03-27'))).sort((a,b)=>!!a[1].feast-!!b[1].feast);
+const days=(id,e,d)=>id==='korean'?'Saturdays':(d?F(e.from,{weekday:'short'})+', ':'')+F(e.from,{month:'short',day:'numeric'})+(e.to?' to '+(e.to.slice(0,7)===e.from.slice(0,7)?F(e.to,{day:'numeric'}):F(e.to,{month:'short',day:'numeric'})):'');
+const erow=([id,e])=>row('e:'+id,'','',days(id,e,!e.to),`${DOT(e)}${e.n}`,line(e)+tag(e));
+function drawCal(){
+ const n=nyNow(),f=mon+'-01',end=add(add(f,31).slice(0,7)+'-01',-1),k=MON.indexOf(mon),out=[];
+ $('mon').innerHTML=MON.map(x=>`<option value="${x}"${x===mon?' selected':''}>${F(x+'-01',{month:'long',year:'numeric'})}</option>`).join('');
+ $('mprev').disabled=!k;$('mnext').disabled=k===11;
+ for(let i=dt(f).getUTCDay();i--;)out.push('<div></div>');
+ for(let d=f;d<=end;d=add(d,1)){const l=has(d),c=(d===n.d?' now1':'')+(d<n.d?' gone':''),num=`<b>${+d.slice(8)}</b>`;
+  out.push(l.length?`<button class="has${c}" data-cal="${d}" aria-label="${long(d)}: ${l.map(([,e])=>e.n.replace(/"/g,'')).join(', ')}">${num}<span class="ds">${[...new Set(l.map(([,e])=>e.c))].slice(0,4).map(x=>`<i class="c-${x}"></i>`).join('')}</span><span class="ps">${l.slice(0,3).map(([,e])=>`<span class="c-${e.c}">${e.n}</span>`).join('')}${l.length>3?`<small>${l.length-3} more</small>`:''}</span></button>`:`<div class="${c}">${num}</div>`)}
+ $('grid').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span class="wd">${x}</span>`).join('')+out.join('');
+ $('cats').innerHTML=CATS.map(([c,t])=>`<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c==='All'?'':`<i class="c-${c}"></i>`}${t}</button>`).join('');
+ // This month's list starts from today, and the other months show in full
+ const cur=mon===n.d.slice(0,7),l=Object.entries(E).filter(([,e])=>e.from<=end&&last(e)>=(cur?n.d:f)&&(cat==='All'||e.c===cat)).sort((a,b)=>a[1].from<b[1].from?-1:a[1].from>b[1].from?1:0);
+ $('mlist').innerHTML=l.map(erow).join('')||`<li class="row" style="display:block">Nothing of this kind ${cur?'left ':''}in ${F(f,{month:'long'})}.</li>`;
+ $('mtitle').textContent=(cur?'Coming up in ':'All of ')+F(f,{month:'long'});
+}
+const turn=k=>{const x=MON[MON.indexOf(mon)+k];if(x){mon=x;drawCal()}};
+const show=()=>{if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+function openDay(d){const l=has(d);if(l.length===1)return open('e:'+l[0][0]);
+ $('dlg').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="sheet nopic"><h2 id="dlgt">${long(d)}</h2><ul class="rows">${l.map(erow).join('')}</ul></div>`;show()}
 function drawWeek(){
  const n=nyNow();if(day<n.d)day=n.d;
  $('days').innerHTML=Array.from({length:14},(_,i)=>{const d=add(n.d,i);return`<button class="day" data-day="${d}" aria-pressed="${d===day}" aria-label="${long(d)}">${F(d,{weekday:'short'})}<b>${F(d,{day:'numeric'})}</b><i class="${onDay(d).length?'':'no'}"></i></button>`}).join('');
  $('kinds').innerHTML=['All','Mass','Prayer','Confession','Sports','Coworking'].map(k=>`<button class="chip" data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
  $('dayname').textContent=rel(day,n.d)+(day<=add(n.d,1)?', '+F(day,{month:'long',day:'numeric'}):'');
- const shut=Object.values(E).find(e=>e.closed&&e.from===day);
+ const shut=Object.values(E).find(e=>e.closed&&on(e,day));
  $('daynote').innerHTML=shut?`<p class="note">This is a special day, so the usual ${F(day,{weekday:'long'})} times aren't shown.</p>`:'';
+ $('daynote').innerHTML+=Object.values(E).filter(e=>e.feast&&on(e,day)).map(e=>`<p class="note"><b>${e.n}.</b> ${e.w}</p>`).join('');
  const all=onDay(day),l=all.filter(o=>kind==='All'||o.k===kind);
- $('dayrows').innerHTML=l.map(o=>row(o.id,o.d,o.s,o.s?tm(o.s)+(o.e?`<br><span style="font-weight:500">to ${tm(o.e)}</span>`:''):'All day',o.n,(o.id==='prayer'?NAS+'<br>':'')+o.sub,live(o,n))).join('')
+ $('dayrows').innerHTML=l.map(o=>row(o.id,o.d,o.s,o.s?tm(o.s)+(o.e?`<br><span style="font-weight:500">to ${tm(o.e)}</span>`:''):o.range?'All day':'Time to follow',o.n,(o.id==='prayer'?NAS+'<br>':'')+o.sub,live(o,n))).join('')
   ||`<li class="row" style="display:block">${all.length?`No ${kind.toLowerCase()} on this day. Try another one.`:'Nothing regular on this day. Tuesdays have volleyball, and Thursday to Sunday are the busiest.'}</li>`;
 }
 $('words').innerHTML=['mass','prayer','adoration','confession','bible','ocia'].map(id=>{const a=A[id];return`<details${id==='mass'?' open':''}><summary>${a.n}</summary><div class="a"><p>${a.w}</p><div><button class="btn dark" data-open="${id}">See times</button></div></div></details>`}).join('');
@@ -383,25 +521,25 @@ function open(id,d,s){
  if(!d&&o){d=o.d;s=o.s}
  let when,date='';
  if(ev){when=x.when||(x.to?F(x.from,{weekday:'long',month:'long',day:'numeric'})+' to '+F(x.to,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):long(x.from));
-  date=when;if(x.steps)when+='<ul>'+x.steps.map(p=>`<li><b>${tm(p[1])}</b><span>${p[3]}${p[2]?', until '+tm(p[2]):''}</span></li>`).join('')+'</ul>'}
+  date=when;when+=tag(x);if(!x.steps&&!x.when&&!x.cost)when+=x.feast?'<br>'+line(x):'<br><span class="soft">'+line(x)+'. Details will be added here, and you can ask in the group chat.</span>';if(x.steps)when+='<ul>'+x.steps.map(p=>`<li><b>${tm(p[1])}</b><span>${p[3]}${p[2]?', until '+tm(p[2]):''}</span></li>`).join('')+'</ul>'}
  else if(x.d){when='<ul>'+[...x.d].sort((a,b)=>(a[0]+6)%7-(b[0]+6)%7).map(p=>`<li><b>${DN[p[0]]}</b><span>${span(p[1],p[2])}</span></li>`).join('')+'</ul>';if(d)date=long(d)+' at '+tm(s);
-  const sp=x.k==='Sports'?[]:Object.values(E).filter(e=>e.closed&&e.from>=n.d&&e.from<add(n.d,14));if(sp.length)when+=`<p class="note" style="margin:8px 0 0">These days are different:${sp.map(e=>`<br><b>${F(e.from,{month:'long',day:'numeric'})}:</b> ${e.line}`).join('')}</p>`}
+  const sp=x.k==='Sports'?[]:Object.values(E).filter(e=>e.closed&&e.from>=n.d&&e.from<add(n.d,14));if(sp.length)when+=`<p class="note" style="margin:8px 0 0">These days are different:${sp.map(e=>`<br><b>${F(e.from,{month:'long',day:'numeric'})}:</b> ${line(e)}`).join('')}</p>`}
  else when=date=x.when;
  const t0=ev&&x.steps?x.steps[0][1]:s,d0=ev?x.from:d;
- const inv=d0&&id!=='e:korean'?`Want to come with me? ${x.n} at Shalom, ${date}${ev&&t0?' at '+tm(t0):''}.${x.nomap?'':' '+x.place+'.'}`:`${x.n} at Shalom in Brooklyn: ${date.replace(/\.$/,'')}. Want to check it out with me?`;
+ const inv=d0&&id!=='e:korean'?`Want to come with me? ${x.n}${x.ext?'':' at Shalom'}, ${date}${ev&&t0?' at '+tm(t0):''}${x.tbc?' (date to be confirmed)':''}.${x.nomap?'':' '+x.place+'.'}`:`${x.n} at Shalom in Brooklyn: ${date.replace(/\.$/,'')}. Want to check it out with me?`;
  // Google Calendar link: timed when a start is known, all day for the retreat
  let cal='';const z=v=>v.replace(/[-:]/g,'');
- if(d0&&id!=='e:korean'){const base='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/New_York&text='+encodeURIComponent(x.n+' (Shalom)')+(x.nomap?'':'&location='+encodeURIComponent(x.place));
+ if(d0&&id!=='e:korean'&&!x.tbc){const base='https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/New_York&text='+encodeURIComponent(x.n+(x.ext?'':' (Shalom)'))+(x.nomap?'':'&location='+encodeURIComponent(x.place));
   if(t0){const st=ev?x.steps.filter(q=>!q[5]):null,l=st?st[st.length-1]:null;let em=l?(l[2]?mins(l[2]):mins(l[1])+60):0;
    if(!ev){const p=x.d.find(q=>q[0]===dt(d).getUTCDay()&&q[1]===s)||[];em=p[2]?mins(p[2]):mins(s)+60}
    const ed=em>=1440?add(d0,1):d0;em%=1440;const et=String(em/60|0).padStart(2,'0')+String(em%60).padStart(2,'0');
    cal=base+`&dates=${z(d0)}T${z(t0)}00/${z(ed)}T${et}00`}
-  else if(x.to)cal=base+`&dates=${z(x.from)}/${z(add(x.to,1))}`}
- const map=!x.nomap&&!['ocia','hikes','running'].includes(id)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.place.replace('SH 82 Space, ','')+(x.place.includes('PA ')?'':', NY 11222')):'';
+  else if(ev)cal=base+`&dates=${z(x.from)}/${z(add(last(x),1))}`}
+ const map=!x.nomap&&!['ocia','hikes','running'].includes(id)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.place.replace('SH 82 Space, ','')+(x.place.endsWith('Brooklyn')?', NY 11222':'')):'';
  $('dlg').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>${x.img?`<img src="img/${x.img}.jpg" alt=""${x.pos?` style="object-position:${x.pos}"`:''}>`:''}<div class="sheet${x.img?'':' nopic'}"><h2 id="dlgt">${x.n}</h2><p>${x.w}</p><dl><div><dt>When</dt><dd>${when}</dd></div><div><dt>Where</dt><dd>${x.place}${x.place===NAS?". It's part of the same place as the church at 85 North 15th Street.":''}${x.k==='Sports'&&x.d?'. In summer, McCarren Park.':''}</dd></div>${x.cost?`<div><dt>Cost</dt><dd>${x.cost}</dd></div>`:''}</dl>
  <div class="btns">${x.cta?`<a class="btn" href="${x.cta[1]}">${x.cta[0]}</a>`:''}${x.cta2?`<a class="btn dark" href="${x.cta2[1]}">${x.cta2[0]}</a>`:''}${map?`<a class="btn dark" href="${map}">Directions</a>`:''}${cal?`<a class="btn dark" href="${cal}">Add to Google Calendar</a>`:''}</div>${x.mail?'<p class="soft">Or write to shalomnewyork@comshalom.org.</p>':''}${x.flyer?`<img class="flyer" src="img/${x.fimg||x.img}.jpg" alt="${x.flyer}">`:''}
  <div class="invite"><label for="inv">Invite a friend</label><textarea id="inv">${inv}</textarea><div><button class="btn line" data-copy="inv">Copy invitation</button></div></div></div>`;
- $('dlg').showModal();$('dlg').scrollTop=0;
+ show();
 }
 async function copy(b,text,el){try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1800)}catch(e){if(el){el.focus();el.select()}else b.textContent='85 North 15th Street, Brooklyn, NY 11222'}}
 document.addEventListener('click',e=>{
@@ -412,9 +550,19 @@ document.addEventListener('click',e=>{
  else if('close'in s)$('dlg').close();
  else if(s.day){const x=$('days').scrollLeft;day=s.day;drawWeek();$('days').scrollLeft=x;document.querySelector(`[data-day="${day}"]`).focus({preventScroll:true})}
  else if(s.kind){const x=$('days').scrollLeft;kind=s.kind;drawWeek();$('days').scrollLeft=x;document.querySelector(`[data-kind="${kind}"]`).focus({preventScroll:true})}
+ else if(s.cal)openDay(s.cal);
+ else if(s.cat){cat=s.cat;drawCal();document.querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
+ else if(b.id==='mprev')turn(-1);
+ else if(b.id==='mnext')turn(1);
  else if(s.copy)copy(b,$(s.copy).value,$(s.copy));
  else if(b.id==='copyaddr')copy(b,'San Damiano Mission, 85 North 15th Street, Brooklyn, NY 11222');
 });
+$('mon').addEventListener('change',e=>{mon=e.target.value;drawCal()});
+{let x=0,y=0;const g=$('grid');g.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ g.addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;if(Math.abs(a)>48&&Math.abs(a)>1.6*Math.abs(b))turn(a<0?1:-1)},{passive:true})}
+// Find your place. It sends and keeps nothing yet, so it shows on previews only and stays hidden on the live site
+$('join').hidden=!/-git-|^localhost$/.test(location.hostname);
+$('joinform').addEventListener('submit',e=>{e.preventDefault();e.target.reset();$('joined').hidden=false;$('joined').focus()});
 const pages=['home','week','events','about','new','visit'];
 // Links shared before the Video page became About still open the right part of it
 const moved={video:'film-title',shalom:'shalom'};
@@ -426,7 +574,7 @@ function route(first){
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  if($('dlg').open)$('dlg').close();if(moved[h])setTimeout(()=>scrollTo(0,$(moved[h]).getBoundingClientRect().top+scrollY-90),60);else if(first!==true)scrollTo(0,0);
 }
-const draw=()=>{drawNext();drawWays();drawCards();drawWeek();$('acampsbox').hidden=nyNow().d>E.acamps.to};
+const draw=()=>{drawNext();drawWays();drawCards();drawCal();drawWeek();$('acampsbox').hidden=nyNow().d>E.acamps.to};
 draw();route(true);addEventListener('hashchange',route);
 // Cover photos: a new one every 3 seconds, until someone presses pause
 {const s=$('slides'),d=$('dots'),n=s.children.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=!calm,t;
