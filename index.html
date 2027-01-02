@@ -62,7 +62,7 @@ main>section{display:none}main>section.on{display:block}
 /* Who we are, ways to join, stories */
 .about{padding-block:44px 30px;text-align:center;display:grid;gap:14px;justify-items:center}.about h1{font-size:clamp(34px,8vw,48px)}.about p{font-size:clamp(18px,2vw,21px);max-width:36em;text-wrap:pretty}
 .more{font-weight:700;color:var(--redtext);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
-.pgroups{display:grid;background:var(--card);border-radius:6px;overflow:hidden}.pgroups>img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}.pgtext{padding:22px 16px 24px;display:grid;gap:16px;align-content:center}.pgtext h2+p{margin-top:6px}
+.pgroups{display:grid;background:var(--card);border-radius:6px;overflow:hidden}.pgroups>img{width:100%;height:auto}.pgtext{padding:22px 16px 24px;display:grid;gap:16px;align-content:center}.pgtext h2+p{margin-top:6px}
 .pgtext li{padding-block:12px;border-top:1px solid var(--line)}.pgtext li b{display:block;font:400 24px/1.15 Anton,Impact,"Arial Narrow",sans-serif}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .way{background:var(--card);border-radius:6px;overflow:hidden}.way img{width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -157,7 +157,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  .band .wrap{grid-template-columns:1fr 1fr;gap:36px;padding-block:44px}.block{padding-block:40px}
  .steps{grid-template-columns:repeat(3,1fr)}
  .ways{grid-template-columns:repeat(4,1fr);gap:16px}.stories{grid-template-columns:repeat(3,1fr);gap:16px}.story{grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;padding:26px 20px}.story .face{grid-row:auto;width:120px;height:120px;margin-bottom:8px}.story.wide{grid-template-columns:120px minmax(0,1fr);justify-items:start;text-align:left;gap:6px 24px;padding:24px 28px}.story.wide .face{grid-row:span 2;margin:0}.about{padding-block:64px 44px}
- .pgroups{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pgroups>img{object-position:67% 50%}.pgtext{padding:28px}
+ .pgroups{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.pgtext{padding:28px 40px}
  .acamps{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}.acamps img{height:100%}.acamps>span{padding:24px 28px}
  .find{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.map{height:auto;min-height:420px}.places>div{padding:22px 24px 24px}.cowork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.cwpics{order:2}.cwtext{padding:28px;align-content:center;gap:20px}
  .redband .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -194,7 +194,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
  <div class="wrap about"><h1>Who we are</h1><p>The Shalom Catholic Community is an international community that began in Brazil in 1982. Our mission is to share the joy of the Gospel with people who feel far from the Church, and to help them meet Jesus. Here in Brooklyn, that looks like prayer groups, Mass, retreats, sports and outreach to people in need.</p><a class="more" href="#new" data-to="shalom">What is Shalom?</a></div>
  <div class="bishop"><figure class="wrap"><img src="img/bishop-massa.jpg" alt="Bishop James Massa smiling in his portrait" width="720" height="898" loading="lazy"><blockquote><p class="big">Shalom is an <span>oasis.</span><br>A place to find “peace.”</p><p>“May this community of disciples, in the heart of New York, continue to grow and be the channel of the Lord’s peace for our young adults and other neighbors in Brooklyn and Queens.”</p></blockquote><figcaption><b>Bishop James Massa</b>Auxiliary Bishop of Brooklyn</figcaption></figure></div>
  <div class="wrap block"><h2>This week</h2><ul class="rows" id="soon"></ul><div class="btns" style="margin-top:16px"><a class="btn" href="#week">See the whole week</a></div></div>
- <div class="wrap block" id="prayergroups"><div class="pgroups"><img src="img/group.jpg" alt="A big, smiling prayer group together in the church at San Damiano Mission" loading="lazy"><div class="pgtext"><div><h2>Prayer groups</h2><p>Every week we pray together, listen to God's Word and get to know each other. Come as you are. You don't need any experience.</p></div>
+ <div class="wrap block" id="prayergroups"><div class="pgroups"><img src="img/prayer-flyer.jpg" alt="Prayer Groups flyer for college students and young professionals: Saturdays at 5:15 PM, followed by a social" width="1000" height="1250" loading="lazy"><div class="pgtext"><div><h2>Prayer groups</h2><p>Every week we pray together, listen to God's Word and get to know each other. Come as you are. You don't need any experience.</p></div>
   <ul><li><b>Thursdays, 7:30 PM</b>After the 6:15 PM Mass</li><li><b>Saturdays, 5:15 PM</b>After the 4 PM Mass, with a hangout at 7:30 PM</li><li><b>Online, Thursdays, 8 PM</b>On Zoom, if you can't come in person. Ask for the link in the group chat.</li></ul>
   <p class="soft">In person at 85 North 15th Street, Brooklyn</p>
   <div class="btns"><a class="btn" href="https://chat.whatsapp.com/CeaX5C048gCHrVpzS3OFMe">Join the group chat</a><button class="btn line" data-open="prayer">See details</button></div></div></div></div>
