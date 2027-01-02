@@ -364,7 +364,7 @@ const at=(d,t,n,k='Mass')=>[[d,t,'',n,k]],SUN='Sunday Mass is at 12:15 PM',FRI='
 for(const d of['01-06','02-03','03-03','04-07','05-05','06-02','07-07','08-04','09-01','10-06','11-03','12-01'])ev('ya'+d,'Mass','2027-'+d,"Young adult Mass at St. Patrick's","A monthly evening for young adults from all over New York, hosted by the Archdiocese. The latest ones began with quiet prayer and confession at 6:30 PM, then Mass at 7:30 PM and a social nearby. Check the times for this one before you go.",{ext:1,img:null,place:"St. Patrick's Cathedral, 5th Avenue, New York, NY",line:'Wednesday evening in Manhattan',tbc:d>'01-31'});
 ev('mary','Mass','2027-01-01','Mary, Mother of God','The first day of the year is a feast of Mary, the mother of Jesus.',{line:'Mass at 6:15 PM',steps:at('2027-01-01','18:15','Mass for Mary, Mother of God')});
 ev('epiphany','Mass','2027-01-03','Epiphany','The Church remembers the wise men who followed a star to find Jesus.',{feast:1,line:SUN});
-for(const[i,d]of['16','23','30'].entries())ev('ny'+i,'Prayer','2027-01-'+d,"New Year's resolution, Saturday "+(i+1)+' of 3','Three Saturday meetings in January to start the new year well.');
+for(const[i,d]of['16','23','30'].entries())ev('ny'+i,'Prayer','2027-01-'+d,"New Year's resolution ("+(i+1)+' of 3)','Three Saturday meetings in January to start the new year well.');
 ev('vigiljan','Prayer','2027-01-16','Prayer group vigil','A longer evening of prayer with the prayer groups.');
 ev('presentation','Mass','2027-02-02','Presentation of the Lord','Mary and Joseph bring the baby Jesus to the Temple, 40 days after Christmas.',{line:'Mass, time to be announced'});
 ev('ash','Mass','2027-02-10','Ash Wednesday','Lent begins, the 40 days that lead to Easter. At this Mass the priest marks your forehead with ashes, as a sign of a fresh start with God.',{line:'Mass with ashes at 6:15 PM',big:1,steps:at('2027-02-10','18:15','Mass with ashes')});
@@ -406,7 +406,7 @@ ev('wyd','Trips','2027-08-03','World Youth Day in Seoul',"Young people from all 
 ev('intl1','Social','2027-08-14','International party','A party for all the countries we come from. The theme is still to be chosen.',{tbc:1});
 ev('assumption','Mass','2027-08-15','The Assumption of Mary','The Church celebrates that Mary was taken up to heaven.',{feast:1,line:SUN});
 ev('philly','Trips','2027-09-04','Pilgrimage to Philadelphia','A weekend trip to pray and explore Philadelphia together.',{to:'2027-09-05',line:'Labor Day weekend',place:'Philadelphia, PA',nomap:1});
-for(const[i,d]of['09-11','09-18','09-25','10-02'].entries())ev('fill'+i,'Prayer','2027-'+d,'Be Filled, Saturday '+(i+1)+' of 4','A Life in the Spirit Seminar over four Saturdays, with talks and prayer that help you open your life to the Holy Spirit. Come from the first one if you can.',i?{}:{big:1});
+for(const[i,d]of['09-11','09-18','09-25','10-02'].entries())ev('fill'+i,'Prayer','2027-'+d,'Be Filled ('+(i+1)+' of 4)','A Life in the Spirit Seminar over four Saturdays, with talks and prayer that help you open your life to the Holy Spirit. Come from the first one if you can.',i?{}:{big:1});
 ev('intl2','Social','2027-09-11','International party','A party for all the countries we come from, on the first day of Be Filled. The theme is still to be chosen.',{tbc:1});
 ev('revival1','Prayer','2027-09-17','Revival night','An evening of music and prayer.',{big:1});
 ev('therese','Prayer','2027-10-01','Revival night and Mass for St. Therese','A Mass for St. Therese of Lisieux, a young French nun who loved God in small things, and an evening of music and prayer.',{big:1,line:'Mass and an evening of prayer, times to be announced'});
@@ -490,6 +490,7 @@ function drawCal(){
  for(let i=dt(f).getUTCDay();i--;)out.push('<div></div>');
  for(let d=f;d<=end;d=add(d,1)){const l=has(d),c=(d===n.d?' now1':'')+(d<n.d?' gone':''),num=`<b>${+d.slice(8)}</b>`;
   out.push(l.length?`<button class="has${c}" data-cal="${d}" aria-label="${long(d)}: ${l.map(([,e])=>e.n.replace(/"/g,'')).join(', ')}">${num}<span class="ds">${[...new Set(l.map(([,e])=>e.c))].slice(0,4).map(x=>`<i class="c-${x}"></i>`).join('')}</span><span class="ps">${l.slice(0,3).map(([,e])=>`<span class="c-${e.c}">${e.n}</span>`).join('')}${l.length>3?`<small>${l.length-3} more</small>`:''}</span></button>`:`<div class="${c}">${num}</div>`)}
+ while(out.length%7)out.push('<div></div>');
  $('grid').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span class="wd">${x}</span>`).join('')+out.join('');
  $('cats').innerHTML=CATS.map(([c,t])=>`<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c==='All'?'':`<i class="c-${c}"></i>`}${t}</button>`).join('');
  // This month's list starts from today, and the other months show in full
